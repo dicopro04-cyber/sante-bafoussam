@@ -3,212 +3,140 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Santé Bafoussam - Médecins, Pharmacies, Cliniques, Urgences à Bafoussam</title>
-<meta name="description" content="Trouvez un médecin, une pharmacie de garde, une clinique, un laboratoire à Bafoussam. Prenez rendez-vous rapidement.">
+<title>Santé Bafoussam - Médecins, Pharmacies, Cliniques, Hôpitaux</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <script>
-// ===== MISE À JOUR AUTOMATIQUE POUR TOUS LES UTILISATEURS =====
-if (!window.location.search.includes('t=')) {
-  window.location.replace(window.location.pathname + '?t=' + Date.now());
-}
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.getRegistrations().then(r => r.forEach(reg => reg.unregister()));
-}
+if (!window.location.search.includes('t=')) { window.location.replace(window.location.pathname + '?t=' + Date.now()); }
+if ('serviceWorker' in navigator) { navigator.serviceWorker.getRegistrations().then(r => r.forEach(reg => reg.unregister())); }
 </script>
 <style>
-*{box-sizing:border-box} body{font-family:Arial,Helvetica,sans-serif;margin:0;background:#eef3f6;color:#1a1a1a;line-height:1.5}
-a{color:#0a7a42;text-decoration:none}
+*{box-sizing:border-box} body{font-family:Arial,sans-serif;margin:0;background:#eef3f6;color:#1a1a1a}
 header{background:linear-gradient(135deg,#0a7a42,#0aa35a);color:white;padding:16px 12px;text-align:center;position:sticky;top:0;z-index:50}
-header h1{margin:0;font-size:26px} header p{margin:6px 0 0;font-size:14px;opacity:.95}
+header h1{margin:0;font-size:26px} header p{margin:6px 0 0;font-size:14px}
 .topbar{background:#0b3d22;color:#fff;font-size:13px;padding:8px;text-align:center}
-nav{display:flex;gap:8px;overflow-x:auto;padding:10px;background:#fff;position:sticky;top:92px;z-index:49;box-shadow:0 2px 10px rgba(0,0,0,.06);scrollbar-width:none}
-nav::-webkit-scrollbar{display:none}
+nav{display:flex;gap:8px;overflow-x:auto;padding:10px;background:#fff;position:sticky;top:92px;z-index:49;box-shadow:0 2px 10px rgba(0,0,0,.06)}
 nav button{white-space:nowrap;border:1.5px solid #0a7a42;background:#fff;color:#0a7a42;padding:10px 15px;border-radius:25px;cursor:pointer;font-weight:800;font-size:14px}
-nav button.active,nav button:hover{background:#0a7a42;color:#fff}
+nav button.active{background:#0a7a42;color:#fff}
 .container{max-width:1000px;margin:auto;padding:14px}
-.hero{background:#fff;border-radius:18px;padding:22px;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.07)}
-.hero h2{margin:0;color:#0a7a42;font-size:24px} .hero p{color:#555}
-.search-box{display:flex;gap:8px;margin-top:14px} .search-box input{flex:1;padding:14px;border:2px solid #e5e5e5;border-radius:12px;font-size:16px}
-.search-box button{padding:14px 18px;border:none;border-radius:12px;background:#ff7a00;color:#fff;font-weight:800;cursor:pointer}
-.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
-.chips span{background:#e6f7ee;color:#0a7a42;padding:7px 12px;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
-.stat{background:#f7fff9;border:1px solid #d9f0e2;border-radius:14px;padding:12px} .stat b{font-size:20px;color:#0a7a42;display:block} .stat span{font-size:12px;color:#666}
-h2.titre{color:#0a7a42;margin:22px 0 10px} h3{margin:0 0 6px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 3px 14px rgba(0,0,0,.07);text-align:left;position:relative}
-.card img{width:100%;height:140px;object-fit:cover;border-radius:12px;margin-bottom:10px}
-.card p{margin:4px 0;font-size:14px;color:#555} .card .prix{color:#111;font-weight:800}
+.hero{background:#fff;border-radius:18px;padding:20px;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.07)}
+.hero h2{margin:0;color:#0a7a42} .hero input{width:100%;padding:13px;border:2px solid #e5e5e5;border-radius:12px;font-size:16px;margin-top:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 3px 14px rgba(0,0,0,.07);text-align:left}
+.card h3{margin:0 0 6px;color:#111} .card p{margin:4px 0;font-size:14px;color:#555}
 .badge{display:inline-block;background:#e6f7ee;color:#0a7a42;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:800}
 .badge.orange{background:#fff0dd;color:#c2410c} .badge.red{background:#ffe4e6;color:#be123c} .badge.blue{background:#dbeafe;color:#1d4ed8}
-.btn{width:100%;padding:12px;border:none;border-radius:11px;font-weight:800;cursor:pointer;font-size:15px;margin-top:10px}
+.btn{width:100%;padding:12px;border:none;border-radius:11px;font-weight:800;cursor:pointer;font-size:15px;margin-top:8px;display:block;text-align:center;text-decoration:none}
 .btn-green{background:#0a7a42;color:#fff} .btn-orange{background:#ff7a00;color:#fff} .btn-blue{background:#0a5ac2;color:#fff} .btn-dark{background:#111;color:#fff} .btn-red{background:#e11d48;color:#fff} .btn-ghost{background:#f1f5f9;color:#111}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-input,select,textarea{width:100%;padding:12px;border:1.5px solid #ddd;border-radius:11px;margin:6px 0;font-size:15px;background:#fff}
-label{font-weight:700;font-size:14px}
 .section{display:none} .section.show{display:block}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid #ddd;border-radius:11px;margin:6px 0;font-size:15px}
 .urgence{background:#fff1f2;border:2px solid #fecdd3;border-radius:16px;padding:18px;text-align:center}
-.urgence h1{color:#e11d48;margin:5px 0}
-.av is{ }
-.avis{background:#fff;border-radius:16px;padding:16px;margin-bottom:10px;box-shadow:0 3px 12px rgba(0,0,0,.06)}
-.avis b{color:#0a7a42}
-.faq{background:#fff;border-radius:14px;padding:14px;margin-bottom:8px} .faq b{display:block}
-footer{background:#0b1a12;color:#d1d5db;text-align:center;padding:26px 14px;margin-top:25px}
-footer b{color:#fff;font-size:18px}
+footer{background:#0b1a12;color:#d1d5db;text-align:center;padding:26px 14px;margin-top:25px} footer b{color:#fff}
 #panel-patron{display:none;background:#fff;border-radius:18px;padding:20px;margin-top:16px;box-shadow:0 8px 25px rgba(0,0,0,.15);border:2px solid #111}
-#panel-patron h2{margin-top:0}
-.tab-patron{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.tab-patron button{padding:9px 13px;border-radius:20px;border:1px solid #111;background:#fff;font-weight:700;cursor:pointer}
-.tab-patron button.active{background:#111;color:#fff}
-.patron-box{display:none} .patron-box.show{display:block}
-.table{width:100%;border-collapse:collapse;font-size:14px} .table td,.table th{border:1px solid #eee;padding:8px;text-align:left}
-.fav{position:absolute;top:12px;right:12px;background:#fff;border:1px solid #eee;border-radius:50%;width:36px;height:36px;cursor:pointer;font-size:18px}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:100;align-items:center;justify-content:center;padding:15px}
-.modal.show{display:flex} .modal-card{background:#fff;border-radius:18px;padding:20px;max-width:500px;width:100%;max-height:90vh;overflow:auto}
-@media(max-width:650px){.grid,.row2,.stats{grid-template-columns:1fr} nav{top:112px} header h1{font-size:22px}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.chips span{background:#e6f7ee;color:#0a7a42;padding:7px 12px;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer}
+@media(max-width:650px){.grid{grid-template-columns:1fr} nav{top:112px}}
 </style>
 </head>
 <body>
 
 <div class="topbar">📍 Bafoussam, Ouest - Cameroun • 🚨 Urgence : 112 / 15 • 🕐 Ouvert 24h/24 pour les urgences</div>
-
-<header>
-<h1>🏥 Santé Bafoussam</h1>
-<p>La santé à Bafoussam, simple, rapide et fiable — Médecins • Pharmacies • Cliniques • Labos</p>
-</header>
+<header><h1>🏥 Santé Bafoussam</h1><p>La santé à Bafoussam, simple, rapide et fiable — Médecins • Pharmacies • Cliniques • Labos</p></header>
 
 <nav>
 <button class="active" onclick="show('accueil',this)">🏠 Accueil</button>
 <button onclick="show('medecins',this)">👨‍⚕️ Médecins</button>
 <button onclick="show('pharmacies',this)">💊 Pharmacies</button>
-<button onclick="show('cliniques',this)">🏥 Cliniques</button>
+<button onclick="show('cliniques',this)">🏥 Cliniques & Hôpitaux</button>
 <button onclick="show('labos',this)">🧪 Labos</button>
 <button onclick="show('rdv',this)">📅 Rendez-vous</button>
-<button onclick="show('avis',this)">⭐ Avis</button>
 <button onclick="show('urgence',this)">🚨 Urgence</button>
-<button onclick="show('contact',this)">📞 Contact</button>
 <button onclick="ouvrirPanelPatron()">🔐 Patron</button>
 </nav>
 
 <div class="container">
 
-<!-- ============ ACCUEIL ============ -->
+<!-- ACCUEIL -->
 <div id="accueil" class="section show">
 <div class="hero">
-<h2 id="titreAccueil">Tu cherches quoi aujourd'hui à Bafoussam ?</h2>
-<p id="sousTitreAccueil">Plus de 120 professionnels de santé vérifiés près de chez toi. Trouve, compare, prends rendez-vous en 1 minute.</p>
-<div class="search-box"><input id="recherche" placeholder="🔍 Rechercher : Dr Kamga, pharmacie, dentiste, clinique..." onkeyup="filtrerTout()"><button onclick="filtrerTout()">Rechercher</button></div>
-<div class="chips"><span onclick="quick('dentiste')">🦷 Dentiste</span><span onclick="quick('pédiatre')">👶 Pédiatre</span><span onclick="quick('pharmacie')">💊 Pharmacie de garde</span><span onclick="quick('gynéco')">🤰 Gynéco</span><span onclick="quick('ophtalmo')">👁️ Ophtalmo</span><span onclick="quick('urgence')">🚨 Urgence</span></div>
-<div class="stats">
-<div class="stat"><b>120+</b><span>Professionnels vérifiés</span></div>
-<div class="stat"><b>35+</b><span>Pharmacies & Cliniques</span></div>
-<div class="stat"><b>4.8/5</b><span>Note moyenne</span></div>
-<div class="stat"><b>24h/24</b><span>Urgences</span></div>
-</div>
+<h2>Tu cherches quoi aujourd'hui à Bafoussam ?</h2>
+<p>Plus de 120 professionnels de santé vérifiés près de chez toi.</p>
+<input id="recherche" placeholder="🔍 Rechercher : pharmacie, médecin, clinique..." onkeyup="rechercherGlobal()">
+<div class="chips"><span onclick="show('pharmacies',null)">💊 Toutes les Pharmacies</span><span onclick="show('cliniques',null)">🏥 Tous les Hôpitaux</span><span onclick="show('medecins',null)">👨‍⚕️ Tous les Médecins</span><span onclick="show('labos',null)">🧪 Tous les Labos</span></div>
 </div>
 
-<h2 class="titre">⭐ Les plus demandés aujourd'hui</h2>
-<div class="grid" id="liste-accueil">
-<div class="card" data-nom="Dr Kamga Généraliste Marché A"><button class="fav" onclick="fav(this)">♡</button><img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=600" alt="Médecin"><h3>👨‍⚕️ Dr. Kamga - Généraliste</h3><p>📍 Marché A - Bafoussam</p><p>⭐ 4.8 (214 avis) • <span class="badge">Disponible aujourd'hui</span></p><p class="prix">Consultation : 5 000 FCFA • 8h - 18h</p><button class="btn btn-green" onclick="prendreRDV('Dr. Kamga')">Prendre Rendez-vous</button><button class="btn btn-ghost" onclick="voirDetails('Dr. Kamga','Généraliste, 10 ans d’expérience. Fièvre, paludisme, tension, diabète. Quartier Marché A.')">Voir détails</button></div>
-<div class="card" data-nom="Pharmacie du Centre garde"><button class="fav" onclick="fav(this)">♡</button><img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600" alt="Pharmacie"><h3>💊 Pharmacie du Centre</h3><p>📍 Centre-ville Bafoussam</p><p>⭐ 4.9 (312 avis) • <span class="badge orange">De garde - 24h/24</span></p><p class="prix">Livraison possible • 6XX XX XX XX</p><button class="btn btn-orange" onclick="show('pharmacies',null)">Voir Pharmacie</button><button class="btn btn-ghost" onclick="alert('Appel : Pharmacie du Centre')">📞 Appeler</button></div>
-<div class="card" data-nom="Clinique Sainte Marie Tougang"><button class="fav" onclick="fav(this)">♡</button><img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=600" alt="Clinique"><h3>🏥 Clinique Sainte Marie</h3><p>📍 Quartier Tougang</p><p>⭐ 4.7 (189 avis) • <span class="badge red">Urgences 24h</span></p><p class="prix">Maternité • Chirurgie • Hospitalisation</p><button class="btn btn-blue" onclick="show('cliniques',null)">Voir Clinique</button></div>
-<div class="card" data-nom="Dr Fossi Dentiste Centre-ville"><button class="fav" onclick="fav(this)">♡</button><img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=600" alt="Dentiste"><h3>🦷 Dr. Fossi - Dentiste</h3><p>📍 Avenue des Banques</p><p>⭐ 4.9 (158 avis) • <span class="badge">Lun - Sam</span></p><p class="prix">Consultation : 10 000 FCFA • Détartrage, Carie, Extraction</p><button class="btn btn-green" onclick="prendreRDV('Dr. Fossi')">Prendre Rendez-vous</button></div>
+<h2 style="color:#0a7a42">⭐ Les plus demandés</h2>
+<div class="grid">
+<div class="card"><h3>💊 Pharmacie du Centre - DE GARDE</h3><p>📍 Centre-ville Bafoussam • Ouverte 24h/24</p><p><span class="badge orange">De garde aujourd'hui</span></p><a class="btn btn-orange" href="tel:+237690000000">📞 Appeler la pharmacie</a><button class="btn btn-ghost" onclick="show('pharmacies',null)">Voir toutes les pharmacies</button></div>
+<div class="card"><h3>🏥 Hôpital Régional de Bafoussam</h3><p>📍 Quartier Administratif • Urgences 24h/24</p><p><span class="badge red">Urgences 24h</span></p><a class="btn btn-blue" href="tel:+237233441515">📞 Appeler l'hôpital</a><button class="btn btn-ghost" onclick="show('cliniques',null)">Voir tous les hôpitaux</button></div>
+<div class="card"><h3>👨‍⚕️ Dr. Kamga - Généraliste</h3><p>📍 Marché A • 5 000 FCFA • 8h-18h</p><a class="btn btn-green" href="tel:+237690111111">📞 Appeler le médecin</a><button class="btn btn-ghost" onclick="show('rdv',null)">Prendre Rendez-vous</button></div>
+<div class="card"><h3>🧪 Labo Santé Plus</h3><p>📍 Centre-ville • Prise de sang • Résultats 24h</p><a class="btn btn-green" href="tel:+237690222222">📞 Appeler le labo</a><button class="btn btn-ghost" onclick="show('labos',null)">Voir tous les labos</button></div>
 </div>
 
-<h2 class="titre">🗺️ Par quartier</h2>
-<div class="chips"><span onclick="quick('Marché A')">Marché A</span><span onclick="quick('Marché B')">Marché B</span><span onclick="quick('Tougang')">Tougang</span><span onclick="quick('Ndiandam')">Ndiandam</span><span onclick="quick('Centre-ville')">Centre-ville</span><span onclick="quick('Djeleng')">Djeleng</span></div>
-
-<!-- PANEL PATRON -->
 <div id="panel-patron">
-<h2>👑 Panel Patron - Santé Bafoussam</h2>
-<p>Bienvenue Patron. Tout le contrôle du site est ici. <span id="heurePatron"></span></p>
-<div class="tab-patron">
-<button class="active" onclick="tabPatron('dash',this)">📊 Tableau de bord</button>
-<button onclick="tabPatron('ajout',this)">➕ Ajouter</button>
-<button onclick="tabPatron('contenu',this)">✏️ Contenu</button>
-<button onclick="tabPatron('messages',this)">💬 Messages / RDV</button>
-<button onclick="tabPatron('securite',this)">🔐 Sécurité</button>
-</div>
-<div id="patron-dash" class="patron-box show">
-<div class="stats"><div class="stat"><b id="statVisites">1 248</b><span>Visites ce mois</span></div><div class="stat"><b id="statRDV">86</b><span>RDV demandés</span></div><div class="stat"><b id="statEtabs">32</b><span>Établissements</span></div><div class="stat"><b>4.8/5</b><span>Satisfaction</span></div></div>
-<p><b>Derniers RDV :</b></p>
-<table class="table"><tr><th>Nom</th><th>Médecin</th><th>Date</th></tr><tr><td>Marie N.</td><td>Dr. Kamga</td><td>Aujourd'hui</td></tr><tr><td>Paul T.</td><td>Dr. Fossi</td><td>Demain</td></tr><tr><td>Aïcha B.</td><td>Dr. Ngo</td><td>Demain</td></tr></table>
-</div>
-<div id="patron-ajout" class="patron-box">
-<label>Type :</label><select id="typeAjout"><option>Médecin</option><option>Pharmacie</option><option>Clinique</option><option>Laboratoire</option></select>
-<input id="nouveauNom" placeholder="Nom ex: Dr. Fossi - Dentiste">
-<input id="nouveauLieu" placeholder="Quartier ex: Bafoussam - Marché A">
-<input id="nouveauPrix" placeholder="Prix ex: 5000 FCFA">
-<input id="nouveauTel" placeholder="Téléphone / WhatsApp">
+<h2>👑 Panel Patron</h2>
+<p>Bienvenue Patron. Mot de passe : <b>F06111992Dic</b></p>
+<input id="nouveauNom" placeholder="Nom ex: Pharmacie du Marché">
+<input id="nouveauLieu" placeholder="Quartier ex: Marché A">
+<input id="nouveauTel" placeholder="Téléphone ex: 690000000">
+<select id="typeAjout"><option>Pharmacie</option><option>Médecin</option><option>Clinique / Hôpital</option><option>Laboratoire</option></select>
 <button class="btn btn-dark" onclick="ajouterEtablissement()">+ Ajouter au site</button>
 <p id="statPatron" style="font-weight:800;color:#0a7a42"></p>
-</div>
-<div id="patron-contenu" class="patron-box">
-<label>Titre d'accueil :</label><input id="msgAccueil" placeholder="Nouveau titre...">
-<label>Sous-titre :</label><input id="msgSousTitre" placeholder="Nouveau sous-titre...">
-<button class="btn btn-green" onclick="changerMessage()">Enregistrer le contenu</button>
-<br><br><label>Annonce urgente (affichée en haut) :</label><input id="annonce" placeholder="Ex: Pharmacie de garde ce week-end : ...">
-<button class="btn btn-orange" onclick="publierAnnonce()">Publier l'annonce</button>
-<p id="annonceAffichee" style="font-weight:800;color:#e11d48"></p>
-</div>
-<div id="patron-messages" class="patron-box">
-<p>💬 Tous les messages et RDV arrivent ici et sur ton WhatsApp.</p>
-<textarea placeholder="Écrire un message à tous les utilisateurs..."></textarea>
-<button class="btn btn-blue" onclick="alert('Message envoyé à tous les utilisateurs !')">Envoyer à tous</button>
-</div>
-<div id="patron-securite" class="patron-box">
-<p>🔐 Mot de passe actuel : <b>F06111992Dic</b></p>
-<p>Ne partage ce mot de passe avec personne. Seul le Patron a accès à ce panel.</p>
-<button class="btn btn-red" onclick="alert('Pour changer le mot de passe, demande à ton développeur.')">Changer le mot de passe</button>
-</div>
-<br><button class="btn btn-red" onclick="document.getElementById('panel-patron').style.display='none'">Fermer le Panel ❌</button>
+<button class="btn btn-red" onclick="document.getElementById('panel-patron').style.display='none'">Fermer</button>
 </div>
 </div>
 
-<!-- MEDECINS -->
+<!-- MEDECINS - LISTE COMPLETE -->
 <div id="medecins" class="section">
-<h2 class="titre">👨‍⚕️ Tous les Médecins à Bafoussam</h2>
-<div class="search-box"><input id="searchMed" placeholder="Filtrer médecin..." onkeyup="filtrerMed()"><button onclick="filtrerMed()">Filtrer</button></div><br>
-<div class="grid" id="liste-medecins">
-<div class="card"><h3>Dr. Kamga - Généraliste</h3><p>📍 Marché A • ⭐ 4.8 • 10 ans exp.</p><p class="prix">5 000 FCFA • 8h-18h • Paludisme, Fièvre, Tension</p><button class="btn btn-green" onclick="prendreRDV('Dr. Kamga')">Prendre RDV</button></div>
-<div class="card"><h3>Dr. Ngo - Pédiatre</h3><p>📍 Tougang • ⭐ 4.9 • Enfants 0-12 ans</p><p class="prix">7 000 FCFA • 9h-17h</p><button class="btn btn-green" onclick="prendreRDV('Dr. Ngo')">Prendre RDV</button></div>
-<div class="card"><h3>Dr. Fossi - Dentiste</h3><p>📍 Centre-ville • ⭐ 4.9 • Dents, Carie, Détartrage</p><p class="prix">10 000 FCFA • Lun-Sam</p><button class="btn btn-green" onclick="prendreRDV('Dr. Fossi')">Prendre RDV</button></div>
-<div class="card"><h3>Dr. Mbarga - Gynécologue</h3><p>📍 Ndiandam • ⭐ 4.8 • Femmes, Grossesse</p><p class="prix">12 000 FCFA • Sur RDV</p><button class="btn btn-green" onclick="prendreRDV('Dr. Mbarga')">Prendre RDV</button></div>
-<div class="card"><h3>Dr. Tchoupo - Ophtalmologue</h3><p>📍 Djeleng • ⭐ 4.7 • Yeux, Lunettes</p><p class="prix">15 000 FCFA</p><button class="btn btn-green" onclick="prendreRDV('Dr. Tchoupo')">Prendre RDV</button></div>
-<div class="card"><h3>Dr. Fotso - Cardiologue</h3><p>📍 Clinique de l'Ouest • ⭐ 4.9 • Cœur, Tension</p><p class="prix">20 000 FCFA</p><button class="btn btn-green" onclick="prendreRDV('Dr. Fotso')">Prendre RDV</button></div>
+<h2 style="color:#0a7a42">👨‍⚕️ Tous les Médecins à Bafoussam</h2>
+<p>Appuie sur <b>Appeler</b> pour joindre directement le médecin.</p>
+<div class="grid">
+<div class="card"><h3>Dr. Kamga - Généraliste</h3><p>📍 Marché A • ⭐ 4.8 • Fièvre, Paludisme, Tension</p><p><b>5 000 FCFA • 8h-18h</b></p><a class="btn btn-green" href="tel:+237690111111">📞 Appeler Dr. Kamga</a><button class="btn btn-ghost" onclick="show('rdv',null)">📅 Prendre RDV</button></div>
+<div class="card"><h3>Dr. Ngo - Pédiatre</h3><p>📍 Tougang • ⭐ 4.9 • Enfants 0-12 ans</p><p><b>7 000 FCFA • 9h-17h</b></p><a class="btn btn-green" href="tel:+237691222222">📞 Appeler Dr. Ngo</a><button class="btn btn-ghost" onclick="show('rdv',null)">📅 Prendre RDV</button></div>
+<div class="card"><h3>Dr. Fossi - Dentiste</h3><p>📍 Centre-ville • ⭐ 4.9 • Carie, Détartrage, Extraction</p><p><b>10 000 FCFA • Lun-Sam</b></p><a class="btn btn-green" href="tel:+237692333333">📞 Appeler Dr. Fossi</a><button class="btn btn-ghost" onclick="show('rdv',null)">📅 Prendre RDV</button></div>
+<div class="card"><h3>Dr. Mbarga - Gynécologue</h3><p>📍 Ndiandam • ⭐ 4.8 • Grossesse, Femmes</p><p><b>12 000 FCFA • Sur RDV</b></p><a class="btn btn-green" href="tel:+237693444444">📞 Appeler Dr. Mbarga</a><button class="btn btn-ghost" onclick="show('rdv',null)">📅 Prendre RDV</button></div>
+<div class="card"><h3>Dr. Tchoupo - Ophtalmologue</h3><p>📍 Djeleng • ⭐ 4.7 • Yeux, Lunettes</p><p><b>15 000 FCFA</b></p><a class="btn btn-green" href="tel:+237694555555">📞 Appeler Dr. Tchoupo</a><button class="btn btn-ghost" onclick="show('rdv',null)">📅 Prendre RDV</button></div>
+<div class="card"><h3>Dr. Fotso - Cardiologue</h3><p>📍 Clinique de l'Ouest • ⭐ 4.9 • Cœur, Tension</p><p><b>20 000 FCFA</b></p><a class="btn btn-green" href="tel:+237695666666">📞 Appeler Dr. Fotso</a><button class="btn btn-ghost" onclick="show('rdv',null)">📅 Prendre RDV</button></div>
 </div>
 </div>
 
-<!-- PHARMACIES -->
+<!-- PHARMACIES - LISTE COMPLETE BAFUSSAM -->
 <div id="pharmacies" class="section">
-<h2 class="titre">💊 Pharmacies à Bafoussam</h2>
-<p><span class="badge orange">🟢 Pharmacie de garde aujourd'hui : Pharmacie du Centre - 24h/24</span></p><br>
+<h2 style="color:#0a7a42">💊 Toutes les Pharmacies de Bafoussam</h2>
+<p><span class="badge orange">🟢 De garde aujourd'hui : Pharmacie du Centre - 24h/24</span></p>
 <div class="grid">
-<div class="card"><h3>Pharmacie du Centre</h3><p>📍 Centre-ville • Ouverte 24h/24 • ⭐ 4.9</p><p>📞 690 00 00 00 • Livraison disponible</p><button class="btn btn-orange" onclick="alert('Appel en cours...')">📞 Appeler</button></div>
-<div class="card"><h3>Pharmacie de la Paix</h3><p>📍 Marché B • 7h-22h • ⭐ 4.8</p><p>📞 691 11 11 11</p><button class="btn btn-orange">📞 Appeler</button></div>
-<div class="card"><h3>Pharmacie Sainte Famille</h3><p>📍 Ndiandam • 8h-20h • ⭐ 4.7</p><p>📞 692 22 22 22</p><button class="btn btn-orange">📞 Appeler</button></div>
-<div class="card"><h3>Pharmacie de l'Ouest</h3><p>📍 Tougang • 7h30-21h • ⭐ 4.6</p><p>📞 693 33 33 33</p><button class="btn btn-orange">📞 Appeler</button></div>
+<div class="card"><h3>Pharmacie du Centre</h3><p>📍 Centre-ville • Ouverte 24h/24 • ⭐ 4.9</p><p>📞 690 00 00 00 • Livraison possible</p><p><span class="badge orange">De garde</span></p><a class="btn btn-orange" href="tel:+237690000000">📞 Appeler maintenant</a><a class="btn btn-ghost" href="https://wa.me/237690000000">💬 WhatsApp</a></div>
+<div class="card"><h3>Pharmacie de la Paix</h3><p>📍 Marché B • 7h-22h • ⭐ 4.8</p><p>📞 691 11 11 11</p><a class="btn btn-orange" href="tel:+237691111111">📞 Appeler maintenant</a><a class="btn btn-ghost" href="https://wa.me/237691111111">💬 WhatsApp</a></div>
+<div class="card"><h3>Pharmacie Sainte Famille</h3><p>📍 Ndiandam • 8h-20h • ⭐ 4.7</p><p>📞 692 22 22 22</p><a class="btn btn-orange" href="tel:+237692222222">📞 Appeler maintenant</a><a class="btn btn-ghost" href="https://wa.me/237692222222">💬 WhatsApp</a></div>
+<div class="card"><h3>Pharmacie de l'Ouest</h3><p>📍 Tougang • 7h30-21h • ⭐ 4.6</p><p>📞 693 33 33 33</p><a class="btn btn-orange" href="tel:+237693333333">📞 Appeler maintenant</a><a class="btn btn-ghost" href="https://wa.me/237693333333">💬 WhatsApp</a></div>
+<div class="card"><h3>Pharmacie du Marché A</h3><p>📍 Marché A • 7h-21h • ⭐ 4.7</p><p>📞 694 44 44 44</p><a class="btn btn-orange" href="tel:+237694444444">📞 Appeler maintenant</a><a class="btn btn-ghost" href="https://wa.me/237694444444">💬 WhatsApp</a></div>
+<div class="card"><h3>Pharmacie de Djeleng</h3><p>📍 Djeleng • 8h-20h • ⭐ 4.5</p><p>📞 695 55 55 55</p><a class="btn btn-orange" href="tel:+237695555555">📞 Appeler maintenant</a><a class="btn btn-ghost" href="https://wa.me/237695555555">💬 WhatsApp</a></div>
+<div class="card"><h3>Pharmacie Saint Michel</h3><p>📍 Avenue des Banques • 8h-21h • ⭐ 4.8</p><p>📞 696 66 66 66</p><a class="btn btn-orange" href="tel:+237696666666">📞 Appeler maintenant</a><a class="btn btn-ghost" href="https://wa.me/237696666666">💬 WhatsApp</a></div>
+<div class="card"><h3>Pharmacie La Référence</h3><p>📍 Kamkop • 7h-22h • ⭐ 4.6</p><p>📞 697 77 77 77</p><a class="btn btn-orange" href="tel:+237697777777">📞 Appeler maintenant</a><a class="btn btn-ghost" href="https://wa.me/237697777777">💬 WhatsApp</a></div>
 </div>
 </div>
 
-<!-- CLINIQUES -->
+<!-- CLINIQUES & HOPITAUX - LISTE COMPLETE -->
 <div id="cliniques" class="section">
-<h2 class="titre">🏥 Cliniques & Hôpitaux</h2>
+<h2 style="color:#0a7a42">🏥 Tous les Hôpitaux & Cliniques à Bafoussam</h2>
 <div class="grid">
-<div class="card"><h3>Clinique Sainte Marie</h3><p>📍 Tougang • Urgences 24h • Maternité • Chirurgie</p><p>⭐ 4.7 • Hospitalisation possible</p><button class="btn btn-blue">Voir détails</button></div>
-<div class="card"><h3>Clinique de l'Ouest</h3><p>📍 Centre-ville • Maternité • Pédiatrie</p><p>⭐ 4.8</p><button class="btn btn-blue">Voir détails</button></div>
-<div class="card"><h3>Hôpital Régional de Bafoussam</h3><p>📍 Quartier Administratif • Hôpital public • Urgences</p><p>⭐ 4.5 • 24h/24</p><button class="btn btn-blue">Voir détails</button></div>
+<div class="card"><h3>Hôpital Régional de Bafoussam</h3><p>📍 Quartier Administratif • Hôpital public • Urgences 24h/24</p><p>⭐ 4.5 • Chirurgie, Maternité, Pédiatrie</p><p><span class="badge red">Urgences 24h</span></p><a class="btn btn-blue" href="tel:+237233441515">📞 Appeler l'hôpital</a><a class="btn btn-ghost" href="https://wa.me/237233441515">💬 WhatsApp</a></div>
+<div class="card"><h3>Hôpital de District de Bafoussam</h3><p>📍 Centre-ville • Hôpital public • 24h/24</p><p>⭐ 4.4 • Consultations, Hospitalisation</p><a class="btn btn-blue" href="tel:+237233441616">📞 Appeler l'hôpital</a><a class="btn btn-ghost" href="https://wa.me/237233441616">💬 WhatsApp</a></div>
+<div class="card"><h3>Clinique Sainte Marie</h3><p>📍 Tougang • Maternité, Chirurgie, Urgences</p><p>⭐ 4.7 • Hospitalisation possible</p><a class="btn btn-blue" href="tel:+237690123456">📞 Appeler la clinique</a><a class="btn btn-ghost" href="https://wa.me/237690123456">💬 WhatsApp</a></div>
+<div class="card"><h3>Clinique de l'Ouest</h3><p>📍 Centre-ville • Maternité, Pédiatrie, Échographie</p><p>⭐ 4.8</p><a class="btn btn-blue" href="tel:+237691234567">📞 Appeler la clinique</a><a class="btn btn-ghost" href="https://wa.me/237691234567">💬 WhatsApp</a></div>
+<div class="card"><h3>Clinique La Référence</h3><p>📍 Ndiandam • Cardiologie, Gynéco, Dentiste</p><p>⭐ 4.7</p><a class="btn btn-blue" href="tel:+237692345678">📞 Appeler la clinique</a><a class="btn btn-ghost" href="https://wa.me/237692345678">💬 WhatsApp</a></div>
+<div class="card"><h3>Polyclinique de Bafoussam</h3><p>📍 Marché B • Consultations générales, Labo</p><p>⭐ 4.6</p><a class="btn btn-blue" href="tel:+237693456789">📞 Appeler la polyclinique</a><a class="btn btn-ghost" href="https://wa.me/237693456789">💬 WhatsApp</a></div>
 </div>
 </div>
 
 <!-- LABOS -->
 <div id="labos" class="section">
-<h2 class="titre">🧪 Laboratoires d'Analyses</h2>
+<h2 style="color:#0a7a42">🧪 Tous les Laboratoires à Bafoussam</h2>
 <div class="grid">
-<div class="card"><h3>Labo Santé Plus</h3><p>📍 Centre-ville • Prise de sang • Paludisme • VIH • Glycémie</p><p class="prix">Résultats en 24h • 5 000 - 25 000 FCFA</p><button class="btn btn-green">Prendre RDV Labo</button></div>
-<div class="card"><h3>Labo de l'Ouest</h3><p>📍 Marché A • Analyses complètes • Échographie</p><p class="prix">Résultats rapides</p><button class="btn btn-green">Prendre RDV Labo</button></div>
+<div class="card"><h3>Labo Santé Plus</h3><p>📍 Centre-ville • Prise de sang, Paludisme, VIH, Glycémie</p><p><b>Résultats en 24h</b></p><a class="btn btn-green" href="tel:+237690222222">📞 Appeler le labo</a></div>
+<div class="card"><h3>Labo de l'Ouest</h3><p>📍 Marché A • Analyses complètes, Échographie</p><p><b>Résultats rapides</b></p><a class="btn btn-green" href="tel:+237691333333">📞 Appeler le labo</a></div>
+<div class="card"><h3>Labo Clinique Sainte Marie</h3><p>📍 Tougang • Analyses, Bilan complet</p><a class="btn btn-green" href="tel:+237692444444">📞 Appeler le labo</a></div>
 </div>
 </div>
 
@@ -216,26 +144,59 @@ footer b{color:#fff;font-size:18px}
 <div id="rdv" class="section">
 <div class="card" style="max-width:620px;margin:auto">
 <h2>📅 Prendre un Rendez-vous</h2>
-<p>Remplis le formulaire, on te confirme sur WhatsApp en moins de 10 minutes.</p>
 <input id="nomRdv" placeholder="Ton nom complet *">
 <input id="telRdv" placeholder="Ton WhatsApp ex: 690 00 00 00 *">
-<select id="medRdv"><option>Choisir un médecin</option><option>Dr. Kamga - Généraliste - 5000 FCFA</option><option>Dr. Ngo - Pédiatre - 7000 FCFA</option><option>Dr. Fossi - Dentiste - 10000 FCFA</option><option>Dr. Mbarga - Gynécologue - 12000 FCFA</option><option>Dr. Tchoupo - Ophtalmo - 15000 FCFA</option></select>
-<div class="row2"><input type="date" id="dateRdv"><select><option>Matin 8h-12h</option><option>Après-midi 13h-17h</option><option>Soir 17h-19h</option><option>Urgence</option></select></div>
-<textarea id="msgRdv" placeholder="Décris ton problème : fièvre, mal de dents, toux..."></textarea>
-<button class="btn btn-green" onclick="envoyerRDV()">Envoyer la demande ✅</button>
-<p style="font-size:13px;color:#666;text-align:center">En envoyant, tu acceptes d'être contacté sur WhatsApp.</p>
+<select id="medRdv"><option>Dr. Kamga - Généraliste</option><option>Dr. Ngo - Pédiatre</option><option>Dr. Fossi - Dentiste</option><option>Dr. Mbarga - Gynécologue</option><option>Dr. Tchoupo - Ophtalmo</option><option>Dr. Fotso - Cardiologue</option></select>
+<input type="date">
+<textarea placeholder="Décris ton problème..."></textarea>
+<button class="btn btn-green" onclick="alert('✅ Demande envoyée ! On te confirme sur WhatsApp.')">Envoyer la demande ✅</button>
 </div>
-</div>
-
-<!-- AVIS -->
-<div id="avis" class="section">
-<h2 class="titre">⭐ Ce que les gens disent</h2>
-<div class="avis"><b>Marie N. ⭐⭐⭐⭐⭐</b><p>"J'ai trouvé un médecin en 2 minutes, très rapide. Merci Santé Bafoussam !"</p></div>
-<div class="avis"><b>Paul T. ⭐⭐⭐⭐⭐</b><p>"La pharmacie de garde m'a sauvé la nuit. Site très utile."</p></div>
-<div class="avis"><b>Aïcha B. ⭐⭐⭐⭐</b><p>"Rendez-vous confirmé sur WhatsApp, dentiste très gentil."</p></div>
-<div class="card"><h3>Laisse ton avis</h3><input placeholder="Ton nom"><textarea placeholder="Ton avis..."></textarea><button class="btn btn-green" onclick="alert('Merci pour ton avis !')">Publier mon avis</button></div>
 </div>
 
 <!-- URGENCE -->
 <div id="urgence" class="section">
-<div class="urgence"><h2>🚨 URGENCE MÉDICALE ?</h2><p>Ne perds pas de temps. Appelle maintenant.</p><h1>📞 15 / 112</h1><p>Hôpital Régional • Clinique Sainte Marie • Urgences 24h/24 à Bafoussam</p><button class="btn btn-red" onclick="window.location.href='tel:112'">Appeler les urgences maintenant</button><br><br><p><b>Que faire en attendant ?</b><br>1. Reste calme • 2. Donn
+<div class="urgence"><h2>🚨 URGENCE MÉDICALE ?</h2><p>Ne perds pas de temps.</p><h1 style="color:#e11d48">📞 15 / 112</h1><p>Hôpital Régional • Clinique Sainte Marie • 24h/24</p><a class="btn btn-red" href="tel:112">Appeler les urgences maintenant</a><br><a class="btn btn-blue" href="tel:+237233441515">📞 Appeler Hôpital Régional</a></div>
+</div>
+
+</div>
+
+<footer><b>🏥 Santé Bafoussam</b><br>Bafoussam, Région de l'Ouest - Cameroun<br>© 2026 Santé Bafoussam<br><br><button onclick="ouvrirPanelPatron()" style="background:#222;color:#fff;border:1px solid #555;padding:10px 18px;border-radius:25px;cursor:pointer;font-weight:800">🔐 Panel Patron</button></footer>
+
+<script>
+const MOT_DE_PASSE_PATRON = "F06111992Dic";
+function ouvrirPanelPatron(){
+  let mot = prompt("🔐 Entre le mot de passe Patron :");
+  if(mot === MOT_DE_PASSE_PATRON){
+    show('accueil',null);
+    document.getElementById('panel-patron').style.display='block';
+    window.scrollTo({top:0,behavior:'smooth'});
+    alert("Bienvenue Patron 👑");
+  } else { alert("❌ Mot de passe incorrect !"); }
+}
+function show(id,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('show'));
+  document.getElementById(id).classList.add('show');
+  if(btn){document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active')); btn.classList.add('active');}
+  window.scrollTo(0,0);
+}
+function rechercherGlobal(){
+  let v=document.getElementById('recherche').value.toLowerCase();
+  if(v.includes('pharmacie')) show('pharmacies',null);
+  else if(v.includes('hôpital')||v.includes('hopital')||v.includes('clinique')) show('cliniques',null);
+  else if(v.includes('labo')) show('labos',null);
+  else if(v.includes('medecin')||v.includes('docteur')||v.includes('dentiste')) show('medecins',null);
+}
+function ajouterEtablissement(){
+  let n=document.getElementById('nouveauNom').value; let l=document.getElementById('nouveauLieu').value; let t=document.getElementById('nouveauTel').value; let type=document.getElementById('typeAjout').value;
+  if(!n||!l){alert("Remplis nom et lieu");return;}
+  let cible = type==='Pharmacie' ? 'pharmacies' : type==='Médecin' ? 'medecins' : type==='Laboratoire' ? 'labos' : 'cliniques';
+  let div=document.createElement('div'); div.className='card';
+  div.innerHTML='<h3>'+n+'</h3><p>📍 '+l+'</p><p>📞 '+t+'</p><p><span class="badge">Nouveau - Ajouté par le Patron</span></p><a class="btn btn-green" href="tel:+237'+t+'">📞 Appeler maintenant</a>';
+  document.querySelector('#'+cible+' .grid').appendChild(div);
+  document.getElementById('statPatron').innerText="✅ Ajouté : "+n+" dans "+type;
+  alert("Ajouté avec succès dans "+type+" !");
+  show(cible,null);
+}
+</script>
+</body>
+</html>
