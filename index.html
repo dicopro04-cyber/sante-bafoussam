@@ -3,132 +3,34 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Santé Bafoussam V2 - Délégués, Pharmacies, Livraisons</title>
+<title>Santé Bafoussam - Pharmacies, Délégués, Livraisons</title>
 <style>
-*{box-sizing:border-box} body{font-family:Arial,sans-serif;margin:0;background:#eef3f6}
-header{background:#0a7a42;color:#fff;padding:18px;text-align:center;position:sticky;top:0;z-index:10}
-nav{display:flex;gap:8px;overflow-x:auto;padding:10px;background:#fff;position:sticky;top:82px;z-index:9}
-nav button{white-space:nowrap;border:1.5px solid #0a7a42;background:#fff;color:#0a7a42;padding:10px 14px;border-radius:25px;font-weight:800;cursor:pointer}
+*{box-sizing:border-box} body{font-family:Arial,sans-serif;margin:0;background:#eef3f6;color:#111}
+header{background:#0a7a42;color:#fff;padding:18px 12px;text-align:center;position:sticky;top:0;z-index:20}
+header h1{margin:0;font-size:26px} header p{margin:5px 0 0;font-size:14px}
+.topbar{background:#0b3d22;color:#fff;font-size:13px;padding:8px;text-align:center}
+nav{display:flex;gap:8px;overflow-x:auto;padding:10px;background:#fff;position:sticky;top:94px;z-index:19;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+nav button{white-space:nowrap;border:1.5px solid #0a7a42;background:#fff;color:#0a7a42;padding:10px 15px;border-radius:25px;cursor:pointer;font-weight:800;font-size:14px}
 nav button.active{background:#0a7a42;color:#fff}
 .container{max-width:1000px;margin:auto;padding:14px}
-.card{background:#fff;border-radius:16px;padding:16px;margin-top:12px;box-shadow:0 3px 14px rgba(0,0,0,.07)}
+.card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 3px 14px rgba(0,0,0,.07);margin-top:12px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.btn{width:100%;padding:12px;border:none;border-radius:11px;font-weight:800;cursor:pointer;font-size:15px;margin-top:8px;display:block;text-align:center;text-decoration:none}
-.btn-green{background:#0a7a42;color:#fff} .btn-orange{background:#ff7a00;color:#fff} .btn-blue{background:#0a5ac2;color:#fff} .btn-purple{background:#7c3aed;color:#fff} .btn-dark{background:#111;color:#fff} .btn-ghost{background:#f1f5f9;color:#111}
-.section{display:none} .section.show{display:block}
-input,select,textarea{width:100%;padding:12px;border:1.5px solid #ddd;border-radius:11px;margin:6px 0}
+.card h3{margin:0 0 6px} .card p{margin:4px 0;font-size:14px;color:#555}
 .badge{display:inline-block;background:#e6f7ee;color:#0a7a42;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:800}
 .badge.blue{background:#dbeafe;color:#1d4ed8} .badge.orange{background:#fff0dd;color:#c2410c}
+.btn{width:100%;padding:12px;border:none;border-radius:11px;font-weight:800;cursor:pointer;font-size:15px;margin-top:8px;display:block;text-align:center;text-decoration:none}
+.btn-green{background:#0a7a42;color:#fff} .btn-orange{background:#ff7a00;color:#fff} .btn-blue{background:#0a5ac2;color:#fff} .btn-purple{background:#7c3aed;color:#fff} .btn-dark{background:#111;color:#fff} .btn-ghost{background:#f1f5f9;color:#111} .btn-red{background:#e11d48;color:#fff}
+.section{display:none} .section.show{display:block}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid #ddd;border-radius:11px;margin:6px 0;font-size:15px}
 #panel-patron{display:none;background:#fff;border-radius:16px;padding:18px;margin-top:14px;border:3px solid #111}
-@media(max-width:650px){.grid{grid-template-columns:1fr}}
+.patron-tools{display:none} .patron-tools button{width:auto;display:inline-block;padding:6px 10px;font-size:12px;margin:3px 2px;border-radius:8px;border:none;cursor:pointer;font-weight:800}
+.edit-btn{background:#f59e0b;color:#fff} .del-btn{background:#e11d48;color:#fff}
+body.mode-patron .patron-tools{display:block}
+footer{background:#0b1a12;color:#d1d5db;text-align:center;padding:22px 14px;margin-top:25px} footer b{color:#fff}
+@media(max-width:650px){.grid{grid-template-columns:1fr} nav{top:112px}}
 </style>
 </head>
 <body>
-<header><h1 style="margin:0">🏥 Santé Bafoussam V2</h1><p style="margin:4px 0 0">Pharmacies • Délégués • Livraisons • Hôpitaux</p></header>
-<nav>
-<button class="active" onclick="show('accueil',this)">🏠 Accueil</button>
-<button onclick="show('delegues',this)">👔 Délégués Médicaux</button>
-<button onclick="show('pharmacies',this)">💊 Pharmacies</button>
-<button onclick="show('livraisons',this)">🛵 Livraisons</button>
-<button onclick="show('cliniques',this)">🏥 Cliniques</button>
-<button onclick="show('labos',this)">🧪 Labos</button>
-<button onclick="ouvrirPanelPatron()">🔐 Patron</button>
-</nav>
-<div class="container">
 
-<div id="accueil" class="section show">
-<div class="card" style="text-align:center"><h2>Tu cherches quoi à Bafoussam ?</h2><input placeholder="🔍 Rechercher : Salvia, Nde Alain..." onkeyup="if(this.value.toLowerCase().includes('nde')) show('delegues',null); if(this.value.toLowerCase().includes('salvia')) show('pharmacies',null);"></div>
-
-<!-- NDE ALAIN VISIBLE DES L'ACCUEIL -->
-<div class="card" style="border:3px solid #0a5ac2;background:#eff6ff">
-<h2 style="margin:0;color:#0a5ac2">👔 Délégué Médical Officiel</h2>
-<h3 style="font-size:22px;margin:8px 0">Nde Alain ⭐</h3>
-<p>📍 Zone : Bafoussam - Toutes zones</p>
-<p>📞 <b>WhatsApp : 698 28 51 45</b></p>
-<a class="btn btn-green" href="https://wa.me/237698285145?text=Bonjour%20Monsieur%20Nde%20Alain%2C%20je%20viens%20de%20Sant%C3%A9%20Bafoussam">💬 Contacter Nde Alain sur WhatsApp</a>
-<a class="btn btn-blue" href="tel:+237698285145">📞 Appeler 698 28 51 45</a>
-<button class="btn btn-dark" onclick="show('delegues',null)">Voir tous les délégués →</button>
-</div>
-
-<div class="grid">
-<div class="card"><h3>💊 Pharmacie La Salvia ⭐</h3><p>📍 Bafoussam - Pharmacie de référence</p><button class="btn btn-orange" onclick="show('pharmacies',null)">Voir Salvia</button></div>
-<div class="card"><h3>🛵 Livraison</h3><p>📞 WhatsApp : <b>698 66 18 35</b></p><button class="btn btn-purple" onclick="show('livraisons',null)">Commander livraison</button></div>
-<div class="card"><h3>🏥 CHR Bafoussam</h3><p>📞 673 26 73 97</p><a class="btn btn-green" href="tel:+237673267397">📞 Appeler CHR</a></div>
-<div class="card"><h3>🏥 Clinique de l'Ouest</h3><p>📞 699 81 72 66</p><a class="btn btn-blue" href="tel:+237699817266">📞 Appeler</a></div>
-</div>
-
-<div id="panel-patron">
-<h2>👑 Panel Patron</h2>
-<input id="nouveauNom" placeholder="Nom ex: Nde Alain / Pharmacie Salvia">
-<input id="nouveauLieu" placeholder="Zone / Quartier">
-<input id="nouveauTel" placeholder="Téléphone ex: 698285145">
-<select id="typeAjout"><option>Délégué Médical</option><option>Pharmacie</option><option>Clinique / Hôpital</option><option>Laboratoire</option><option>Livreur</option></select>
-<button class="btn btn-dark" onclick="ajouterEtablissement()">+ Ajouter</button>
-<h3>⚙️ Paramètres rapides</h3>
-<label>Numéro Salvia :</label><input id="paramSalvia" value="À confirmer">
-<label>Nom Délégué :</label><input id="paramDelegueNom" value="Nde Alain">
-<label>Numéro Délégué :</label><input id="paramDelegueTel" value="698285145">
-<label>Numéro Livraison :</label><input id="paramLivraison" value="698661835">
-<button class="btn btn-green" onclick="sauvegarderParametres()">💾 Sauvegarder</button>
-<button class="btn btn-ghost" onclick="document.getElementById('panel-patron').style.display='none'">Fermer</button>
-</div>
-</div>
-
-<div id="delegues" class="section">
-<h2>👔 Délégués Médicaux à Bafoussam</h2>
-<div class="grid" id="listeDelegues">
-<div class="card" style="border:3px solid #0a5ac2"><h3>👔 Nde Alain - Délégué Médical ⭐</h3><p>📍 Zone : Bafoussam - Toutes zones</p><p>📞 WhatsApp : <b>698 28 51 45</b></p><p><span class="badge blue">Délégué Officiel</span></p><a class="btn btn-green" href="https://wa.me/237698285145?text=Bonjour%20Monsieur%20Nde%20Alain">💬 WhatsApp 698 28 51 45</a><a class="btn btn-blue" href="tel:+237698285145">📞 Appeler</a></div>
-<div class="card"><h3>👔 Délégué Zone Centre</h3><p>📍 Marché A, Tamdja</p><p>📞 À compléter</p></div>
-<div class="card"><h3>👔 Délégué Zone Nord</h3><p>📍 Kamkop, Kankop</p><p>📞 À compléter</p></div>
-<div class="card"><h3>👔 Délégué Zone Sud</h3><p>📍 Bamendzi, Banengo</p><p>📞 À compléter</p></div>
-</div>
-</div>
-
-<div id="pharmacies" class="section">
-<h2>💊 Pharmacies Bafoussam</h2>
-<div class="grid">
-<div class="card" style="border:2px solid #ff7a00"><h3>1. Pharmacie La Salvia ⭐</h3><p>📍 Bafoussam</p><p>📞 <span id="salviaNum">À confirmer</span></p><button class="btn btn-purple" onclick="show('livraisons',null)">🛵 Livraison</button></div>
-<div class="card"><h3>2. Pharmacie Amiènoise</h3><p>📍 Place des Fêtes</p><p>📞 233 44 51 10</p><a class="btn btn-orange" href="tel:+237233445110">📞 Appeler</a></div>
-<div class="card"><h3>3. Pharmacie Ange Gabriel</h3><p>📍 Feu Rouge</p><p>📞 233 44 18 33</p><a class="btn btn-orange" href="tel:+237233441833">📞 Appeler</a></div>
-<div class="card"><h3>4. Pharmacie Binam</h3><p>📍 Route Foumban</p><p>📞 233 44 25 55</p><a class="btn btn-orange" href="tel:+237233442555">📞 Appeler</a></div>
-<div class="card"><h3>5. Pharmacie de l'Espérance</h3><p>📍 Route Mairie Rurale</p><p>📞 233 44 52 00</p><a class="btn btn-orange" href="tel:+237233445200">📞 Appeler</a></div>
-<div class="card"><h3>6. Pharmacie Noubissi</h3><p>📍 Bafoussam</p><p>📞 677 30 72 52</p><a class="btn btn-orange" href="tel:+237677307252">📞 Appeler</a></div>
-<div class="card"><h3>7. Pharmacie du Bénin</h3><p>📍 Carrefour Auberge</p><p>📞 699 92 59 12</p><a class="btn btn-orange" href="tel:+237699925912">📞 Appeler</a></div>
-<div class="card"><h3>8. Pharmacie du Secours</h3><p>📍 Bafoussam</p><p>📞 699 84 06 38</p><a class="btn btn-orange" href="tel:+237699840638">📞 Appeler</a></div>
-</div>
-</div>
-
-<div id="livraisons" class="section">
-<h2>🛵 Livraisons Médicaments</h2>
-<div class="card"><p>📞 <b>WhatsApp Livraison : 698 66 18 35</b></p><a class="btn btn-green" href="https://wa.me/237698661835?text=Bonjour%2C%20je%20veux%20commander%20une%20livraison">💬 WhatsApp Livraison</a></div>
-<div class="card"><h3>📦 Commander</h3><select id="livPharmacie"><option>Pharmacie La Salvia</option><option>Pharmacie Binam</option><option>Pharmacie du Bénin</option></select><input id="livNom" placeholder="Ton nom"><input id="livTel" placeholder="Ton téléphone"><input id="livAdresse" placeholder="Ton quartier / adresse"><textarea id="livMeds" placeholder="Médicaments à livrer"></textarea><button class="btn btn-purple" onclick="commanderWhatsApp()">🛵 Commander sur WhatsApp 698 66 18 35</button></div>
-</div>
-
-<div id="cliniques" class="section">
-<h2>🏥 Cliniques</h2>
-<div class="grid">
-<div class="card"><h3>CHR Bafoussam</h3><p>📞 673 26 73 97 / 693 83 13 73</p><a class="btn btn-blue" href="tel:+237673267397">📞 Appeler</a></div>
-<div class="card"><h3>Clinique de l'Ouest</h3><p>📞 699 81 72 66</p><a class="btn btn-blue" href="tel:+237699817266">📞 Appeler</a></div>
-<div class="card"><h3>Polyclinique La Bienveillance</h3><p>📞 697 63 80 30</p><a class="btn btn-blue" href="tel:+237697638030">📞 Appeler</a></div>
-<div class="card"><h3>SOS Ouest Santé</h3><p>📞 233 44 64 47</p><a class="btn btn-blue" href="tel:+237233446447">📞 Appeler</a></div>
-<div class="card"><h3>Clinique ACODESS</h3><p>📞 696 90 33 38</p><a class="btn btn-blue" href="tel:+237696903338">📞 Appeler</a></div>
-</div>
-</div>
-
-<div id="labos" class="section">
-<h2>🧪 Labos</h2>
-<div class="grid"><div class="card"><h3>CLAB-LABO</h3><p>📞 233 02 57 28</p><a class="btn btn-green" href="tel:+237233025728">📞 Appeler</a></div><div class="card"><h3>Laboratoire Béthanie</h3><p>📞 670 44 41 69</p><a class="btn btn-green" href="tel:+237670444169">📞 Appeler</a></div></div>
-</div>
-
-</div>
-<script>
-let MOT = localStorage.getItem('mdpPatron') || "TON_MOT_DE_PASSE_ICI";
-let NUM_LIV = "237698661835";
-function show(id,btn){ document.querySelectorAll('.section').forEach(s=>s.classList.remove('show')); document.getElementById(id).classList.add('show'); if(btn){document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active')); btn.classList.add('active');} window.scrollTo(0,0); }
-function ouvrirPanelPatron(){ let m=prompt("🔐 Mot de passe Patron :"); if(m===MOT){ show('accueil',null); document.getElementById('panel-patron').style.display='block'; alert("Bienvenue Patron 👑"); } else alert("❌ Mot de passe incorrect"); }
-function sauvegarderParametres(){ alert("✅ Paramètres sauvegardés : Salvia "+document.getElementById('paramSalvia').value+" / Délégué "+document.getElementById('paramDelegueNom').value+" "+document.getElementById('paramDelegueTel').value+" / Livraison "+document.getElementById('paramLivraison').value); document.getElementById('salviaNum').innerText=document.getElementById('paramSalvia').value; }
-function commanderWhatsApp(){ let ph=document.getElementById('livPharmacie').value; let nom=document.getElementById('livNom').value; let tel=document.getElementById('livTel').value; let adr=document.getElementById('livAdresse').value; let meds=document.getElementById('livMeds').value; if(!nom||!tel||!adr||!meds){alert("Remplis tout");return;} let msg="🛵 COMMANDE - Pharmacie: "+encodeURIComponent(ph)+"%0ANom: "+encodeURIComponent(nom)+"%0ATel: "+encodeURIComponent(tel)+"%0AAdresse: "+encodeURIComponent(adr)+"%0AMeds: "+encodeURIComponent(meds); window.open("https://wa.me/"+NUM_LIV+"?text="+msg,"_blank"); }
-function ajouterEtablissement(){ let n=document.getElementById('nouveauNom').value; let l=document.getElementById('nouveauLieu').value; let t=document.getElementById('nouveauTel').value; let type=document.getElementById('typeAjout').value; if(!n||!l){alert("Remplis nom et lieu");return;} let cible=type==='Délégué Médical'?'delegues':type==='Pharmacie'?'pharmacies':type==='Laboratoire'?'labos':type==='Clinique / Hôpital'?'cliniques':'livraisons'; let div=document.createElement('div'); div.className='card'; div.innerHTML='<h3>'+n+'</h3><p>📍 '+l+'</p><p>📞 '+t+'</p><a class="btn btn-green" href="tel:+237'+t+'">📞 Appeler</a>'; if(cible==='delegues') document.getElementById('listeDelegues').appendChild(div); else document.querySelector('#'+cible+' .grid').appendChild(div); alert("Ajouté : "+n); show(cible,null); }
-</script>
-</body>
-</html>
+<div class="topbar">📍 Bafoussam, Ouest - Cameroun • 🚨 Urgence : 112 / 15 • 🛵 Livraison : 698 66 18 35</div>
+<header><h1>🏥 Santé Bafoussam</h1><p>Pharmacies • Hôpitaux • Délégués Médicaux • Livraisons</p></header>
