@@ -1,33 +1,23 @@
 <!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sante Bafoussam - Tout Bafoussam</title>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sante Bafoussam</title>
 <style>
-body{font-family:Arial;margin:0;background:#eef3f6}
-header{background:#0a7a42;color:#fff;padding:16px;text-align:center}
+body{font-family:Arial;margin:0;background:#eef3f6}header{background:#0a7a42;color:#fff;padding:16px;text-align:center}
 nav{display:flex;gap:8px;overflow-x:auto;padding:12px;background:#fff;position:sticky;top:0;z-index:99}
-nav button{min-width:110px;min-height:48px;white-space:nowrap;border:2px solid #0a7a42;background:#fff;color:#0a7a42;padding:13px 16px;border-radius:25px;font-weight:800;font-size:16px;cursor:pointer;touch-action:manipulation}
+nav button{min-width:110px;min-height:48px;border:2px solid #0a7a42;background:#fff;color:#0a7a42;padding:13px 14px;border-radius:25px;font-weight:800;font-size:16px}
 nav button.active{background:#0a7a42;color:#fff}
-.c{max-width:950px;margin:auto;padding:12px}
-.card{background:#fff;border-radius:14px;padding:14px;margin-top:10px}
-.btn{width:100%;min-height:50px;padding:14px;border:none;border-radius:12px;font-weight:800;margin-top:8px;display:block;text-align:center;text-decoration:none;color:#fff;font-size:16px;cursor:pointer;touch-action:manipulation}
-.g{background:#0a7a42}.o{background:#ff7a00}.b{background:#0a5ac2}.p{background:#7c3aed}.d{background:#111}.r{background:#e11d48}.teal{background:#0f766e}
-.s{display:none}.s.show{display:block}
-input,select,textarea{width:100%;padding:13px;border:1.5px solid #ddd;border-radius:11px;margin:6px 0;font-size:16px}
-.count{background:#0a7a42;color:#fff;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:800}
-</style>
-</head>
-<body>
-<div style="background:#0b3d22;color:#fff;text-align:center;padding:8px;font-size:13px">Bafoussam - Urgence 112 / 15 - Livraison 698 66 18 35 - Delegue Nde Alain 698 28 51 45</div>
-<header><h1 style="margin:0">Sante Bafoussam</h1><p style="margin:5px 0 0">Toutes les Pharmacies - Hopitaux - Centres de Sante - Labos - Delegues</p></header>
+.c{max-width:950px;margin:auto;padding:12px}.card{background:#fff;border-radius:14px;padding:14px;margin-top:10px}
+.btn{width:100%;min-height:50px;padding:14px;border:none;border-radius:12px;font-weight:800;margin-top:8px;display:block;text-align:center;text-decoration:none;color:#fff;font-size:16px}
+.g{background:#0a7a42}.o{background:#ff7a00}.b{background:#0a5ac2}.p{background:#7c3aed}.d{background:#111}.r{background:#e11d48}.t{background:#0f766e}
+.s{display:none}.s.show{display:block}input,select,textarea{width:100%;padding:13px;border:1.5px solid #ddd;border-radius:11px;margin:6px 0;font-size:16px}
+</style></head><body>
+<div style="background:#0b3d22;color:#fff;text-align:center;padding:8px;font-size:13px">Bafoussam - Urgence 112/15 - Livraison 698 66 18 35 - Nde Alain 698 28 51 45</div>
+<header><h1 style="margin:0">Sante Bafoussam</h1><p>Toutes Pharmacies - Hopitaux - Centres - Labos - Delegues</p></header>
 <nav>
 <button id="btn-accueil" class="active" onclick="showPage('accueil')">Accueil</button>
 <button id="btn-delegues" onclick="showPage('delegues')">Delegues</button>
 <button id="btn-pharmacies" onclick="showPage('pharmacies')">Pharmacies</button>
 <button id="btn-hopitaux" onclick="showPage('hopitaux')">Hopitaux</button>
-<button id="btn-centres" onclick="showPage('centres')">Centres Sante</button>
+<button id="btn-centres" onclick="showPage('centres')">Centres</button>
 <button id="btn-labos" onclick="showPage('labos')">Labos</button>
 <button id="btn-livraisons" onclick="showPage('livraisons')">Livraisons</button>
 <button id="btn-urgence" onclick="showPage('urgence')">Urgence</button>
@@ -35,132 +25,7 @@ input,select,textarea{width:100%;padding:13px;border:1.5px solid #ddd;border-rad
 </nav>
 <div class="c">
 <div id="accueil" class="s show">
-<div class="card" style="text-align:center"><h2>Tu cherches quoi a Bafoussam ?</h2><input id="search" placeholder="Rechercher : Salvia, CHR, Nde Alain, labo..." onkeyup="doSearch()"><p><span class="count">22+ Pharmacies</span> <span class="count">12+ Hopitaux</span> <span class="count">8+ Centres</span> <span class="count">7 Labos</span></p></div>
-<div class="card" style="border:3px solid #0a5ac2;background:#eff6ff"><h2 style="color:#0a5ac2;margin:0">Delegue Medical Officiel</h2><h3 style="font-size:26px">Nde Alain</h3><p>Zone Bafoussam - Toutes zones<br>WhatsApp 698 28 51 45</p><a class="btn g" href="https://wa.me/237698285145?text=Bonjour%20Monsieur%20Nde%20Alain">Contacter Nde Alain</a><a class="btn b" href="tel:+237698285145">Appeler 698 28 51 45</a></div>
-<div class="card"><h3>Pharmacie La Salvia</h3><p>Bafoussam - Pharmacie de reference</p><button class="btn o" onclick="showPage('pharmacies')">Voir toutes les pharmacies</button></div>
-<div class="card"><h3>CHR Bafoussam - Hopital Regional</h3><p>Kouekong - 673 26 73 97 - Urgences 24h</p><a class="btn g" href="tel:+237673267397">Appeler CHR</a></div>
-<div class="card"><h3>Livraison Medicaments</h3><p>WhatsApp 698 66 18 35 - Partout a Bafoussam</p><button class="btn p" onclick="showPage('livraisons')">Commander livraison</button></div>
-<div id="patronBox" style="display:none;background:#fff;border:3px solid #111;border-radius:14px;padding:14px;margin-top:10px"><h2>Panel Patron</h2><p>Ajoute un etablissement avec son vrai numero.</p><input id="newNom" placeholder="Nom ex Pharmacie X"><input id="newLieu" placeholder="Lieu ex Tamdja"><input id="newTel" placeholder="Tel ex 698000000"><select id="newType"><option>Delegue</option><option>Pharmacie</option><option>Hopital</option><option>Centre</option><option>Labo</option></select><button class="btn d" onclick="addItem()">Ajouter</button><button class="btn r" onclick="closePatron()">Fermer Panel</button></div>
-</div>
-
-<div id="delegues" class="s"><h2>Delegues Medicaux Bafoussam</h2><p>Pour ajouter un delegue avec son vrai numero, utilise le Panel Patron.</p><input placeholder="Filtrer delegues..." onkeyup="filterList(this,'delegues')">
-<div class="card" style="border:3px solid #0a5ac2"><h3>Nde Alain - Delegue Medical Principal</h3><p>Zone : Bafoussam - Toutes zones<br>Tel / WhatsApp : 698 28 51 45</p><a class="btn g" href="https://wa.me/237698285145">WhatsApp Nde Alain</a><a class="btn b" href="tel:+237698285145">Appeler 698 28 51 45</a></div>
-<div class="card"><h3>Delegue Zone Centre - Tamdja / Marche A</h3><p>Tel : A completer - Contacter Nde Alain 698 28 51 45</p><a class="btn g" href="https://wa.me/237698285145">Demander le numero</a></div>
-<div class="card"><h3>Delegue Zone Nord - Kamkop / Kankop</h3><p>Tel : A completer - Contacter Nde Alain 698 28 51 45</p><a class="btn g" href="https://wa.me/237698285145">Demander le numero</a></div>
-<div class="card"><h3>Delegue Zone Sud - Bamendzi / Banengo</h3><p>Tel : A completer - Contacter Nde Alain 698 28 51 45</p><a class="btn g" href="https://wa.me/237698285145">Demander le numero</a></div>
-<div class="card"><h3>Delegue Zone Baleng / Meleng</h3><p>Tel : A completer - Contacter Nde Alain 698 28 51 45</p><a class="btn g" href="https://wa.me/237698285145">Demander le numero</a></div>
-<div class="card"><h3>Delegue Zone Haoussa / Feu Rouge</h3><p>Tel : A completer - Contacter Nde Alain 698 28 51 45</p><a class="btn g" href="https://wa.me/237698285145">Demander le numero</a></div>
-<div class="card"><h3>Delegue Zone Kouekong / Route Foumban</h3><p>Tel : A completer - Contacter Nde Alain 698 28 51 45</p><a class="btn g" href="https://wa.me/237698285145">Demander le numero</a></div>
-<div class="card"><h3>Delegue Zone Dschang / Mbouda - Hors Bafoussam</h3><p>Tel : A completer - Contacter Nde Alain 698 28 51 45</p><a class="btn g" href="https://wa.me/237698285145">Demander le numero</a></div>
-<div id="deleguesExtra"></div></div>
-
-<div id="pharmacies" class="s"><h2>Pharmacies Bafoussam <span class="count">22 Pharmacies</span></h2><input placeholder="Rechercher une pharmacie..." onkeyup="filterList(this,'pharmacies')">
-<div class="card" style="border:2px solid #ff7a00"><h3>1. Pharmacie La Salvia</h3><p>Bafoussam - Pharmacie de reference</p><button class="btn p" onclick="showPage('livraisons')">Livraison</button></div>
-<div class="card"><h3>2. Pharmacie Amienoise</h3><p>Place des Fetes - 233 44 51 10</p><a class="btn o" href="tel:+237233445110">Appeler 233 44 51 10</a></div>
-<div class="card"><h3>3. Pharmacie Ange Gabriel</h3><p>Feu Rouge - 233 44 18 33</p><a class="btn o" href="tel:+237233441833">Appeler</a></div>
-<div class="card"><h3>4. Pharmacie Binam</h3><p>Route Foumban - 233 44 25 55</p><a class="btn o" href="tel:+237233442555">Appeler</a></div>
-<div class="card"><h3>5. Pharmacie Esperance</h3><p>Route Mairie Rurale - 233 44 52 00</p><a class="btn o" href="tel:+237233445200">Appeler</a></div>
-<div class="card"><h3>6. Pharmacie de la Mifi</h3><p>Carrefour TOTAL - 233 44 11 63</p><a class="btn o" href="tel:+237233441163">Appeler</a></div>
-<div class="card"><h3>7. Pharmacie des Montagnes</h3><p>Face UCCAO - 233 44 44 56 / 691 14 49 84</p><a class="btn o" href="tel:+237233444456">Appeler</a></div>
-<div class="card"><h3>8. Nouvelle Pharmacie du Benin</h3><p>Carrefour Auberge - 233 44 15 57 / 699 92 59 12</p><a class="btn o" href="tel:+237233441557">Appeler</a></div>
-<div class="card"><h3>9. Pharmacie du Secours</h3><p>En face COGENI - 699 84 06 38 / 233 44 13 27</p><a class="btn o" href="tel:+237699840638">Appeler</a></div>
-<div class="card"><h3>10. Pharmacie Noubissi</h3><p>Bafoussam - 677 30 72 52</p><a class="btn o" href="tel:+237677307252">Appeler</a></div>
-<div class="card"><h3>11. Pharmacie Le Nectar</h3><p>Quartier Haoussa, Face Mosquee - 243 15 62 56</p><a class="btn o" href="tel:+237243156256">Appeler</a></div>
-<div class="card"><h3>12. Pharmacie Madelon</h3><p>Bafoussam</p><a class="btn o" href="tel:+237698285145">Demander numero via Nde Alain</a></div>
-<div class="card"><h3>13. Pharmacie Americaine</h3><p>Cami Toyota Bafoussam</p><a class="btn o" href="tel:+237698285145">Demander numero via Nde Alain</a></div>
-<div class="card"><h3>14. Nini Pharmacy / Niny Pharmacy</h3><p>Rond-point BIAO, en face UCCAO - Bafoussam</p><a class="btn o" href="tel:+237698285145">Demander numero via Nde Alain</a></div>
-<div class="card"><h3>15. Pharmacie Sainte Monique</h3><p>Bafoussam</p><a class="btn o" href="tel:+237698285145">Demander numero via Nde Alain</a></div>
-<div class="card"><h3>16. Pharmacie Departementale</h3><p>Place des Fetes</p><a class="btn o" href="tel:+237698285145">Demander numero via Nde Alain</a></div>
-<div class="card"><h3>17. Pharmacie des Martyrs</h3><p>Carrefour BIAO</p><a class="btn o" href="tel:+237698285145">Demander numero via Nde Alain</a></div>
-<div class="card"><h3>18. Pharmacie de la Vision</h3><p>Sens Interdit - Bafoussam</p><a class="btn o" href="tel:+237698285145">Demander numero via Nde Alain</a></div>
-<div class="card"><h3>19. Pharmacie du Marche</h3><p>Marche Bafoussam</p><a class="btn o" href="tel:+237698285145">Demander numero via Nde Alain</a></div>
-<div class="card"><h3>20. Pharmacie Amitie</h3><p>Apres UBA Bank - Bafoussam</p><a class="btn o" href="tel:+237698285145">Demander numero via Nde Alain</a></div>
-<div class="card"><h3>21. Pharmacie La Grace</h3><p>Quartier Haoussa / Apres la terrasse</p><a class="btn o" href="tel:+237698285145">Demander numero via Nde Alain</a></div>
-<div class="card"><h3>22. Pharmacie La Panacee / Les Merveilles</h3><p>Bafoussam - Institut Catholique</p><a class="btn o" href="tel:+237698285145">Demander numero via Nde Alain</a></div>
-<div id="pharmaciesExtra"></div></div>
-
-<div id="hopitaux" class="s"><h2>Hopitaux et Cliniques Bafoussam</h2><input placeholder="Rechercher hopital..." onkeyup="filterList(this,'hopitaux')">
-<div class="card" style="border:3px solid #0a5ac2"><h3>1. Centre Hospitalier Regional de Bafoussam - CHR</h3><p>Kouekong, route Foumban - 673 26 73 97 / 693 83 13 73 - Urgences 24h</p><a class="btn b" href="tel:+237673267397">Appeler CHR 673 26 73 97</a></div>
-<div class="card"><h3>2. Hopital de District de Bafoussam</h3><p>Bafoussam Centre - Hopital public</p><a class="btn b" href="tel:+237233441211">Appeler 233 44 12 11</a></div>
-<div class="card"><h3>3. Hopital Baptiste de Bafoussam - Mbingo Annex</h3><p>Nouvelle Route Eveche - 677 97 93 70 / 699 90 53 18 - 97 lits, 24h/24</p><a class="btn b" href="tel:+237677979370">Appeler 677 97 93 70</a></div>
-<div class="card"><h3>4. Hopital Protestant de Bafoussam</h3><p>Bafoussam - Hopital confessionnel</p><a class="btn b" href="tel:+237233441211">Appeler via CHR</a></div>
-<div class="card"><h3>5. Hopital ACHA</h3><p>Bafoussam</p><a class="btn b" href="tel:+237698285145">Demander numero via Nde Alain</a></div>
-<div class="card"><h3>6. Clinique de lOuest</h3><p>Kamkop / Haoussa - 699 81 72 66 / 699 58 32 48 - 24h/24</p><a class="btn b" href="tel:+237699817266">Appeler</a></div>
-<div class="card"><h3>7. Polyclinique La Bienveillance</h3><p>Bamendzi - 697 63 80 30 / 674 60 10 37 - 24h/24</p><a class="btn b" href="tel:+237697638030">Appeler</a></div>
-<div class="card"><h3>8. Centre Medico-Chirurgical SOS Ouest Sante</h3><p>Route Bamenda, Houassa - 233 44 64 47 / 697 00 17 52 / 683 78 93 48 - 50 lits</p><a class="btn b" href="tel:+237233446447">Appeler</a></div>
-<div class="card"><h3>9. Clinique ACODESS</h3><p>Kankop, 500m Carrefour Mairie Rurale - 696 90 33 38 / 673 40 10 38</p><a class="btn b" href="tel:+237696903338">Appeler</a></div>
-<div class="card"><h3>10. Clinique Saint Pierre</h3><p>Bafoussam</p><a class="btn b" href="tel:+237698285145">Demander numero via Nde Alain</a></div>
-<div class="card"><h3>11. Clinique Saint Michel</h3><p>Bafoussam</p><a class="btn b" href="tel:+237698285145">Demander numero via Nde Alain</a></div>
-<div class="card"><h3>12. Clinique Medicale Ange Clemence</h3><p>Kamkop - 683 43 32 69 - 24h/24</p><a class="btn b" href="tel:+237683433269">Appeler</a></div>
-<div class="card"><h3>13. Afya Memorial Clinic</h3><p>Carrefour TPO, Derriere Usine - 697 18 18 90 - 24h/24</p><a class="btn b" href="tel:+237697181890">Appeler</a></div>
-<div class="card"><h3>14. MediClinic Bafoussam</h3><p>Bafoussam</p><a class="btn b" href="tel:+237698285145">Demander numero via Nde Alain</a></div>
-<div id="hopitauxExtra"></div></div>
-
-<div id="centres" class="s"><h2>Centres de Sante Bafoussam</h2><input placeholder="Rechercher centre..." onkeyup="filterList(this,'centres')">
-<div class="card"><h3>1. Centre Medical Catholique Saint Dominique</h3><p>Bafoussam - 677 38 86 13 / 650 67 08 88 / 698 60 17 11</p><a class="btn teal" href="tel:+237677388613">Appeler</a></div>
-<div class="card"><h3>2. Centre Hospitalier et Communautaire</h3><p>Bafoussam - 699 96 61 67</p><a class="btn teal" href="tel:+237699966167">Appeler</a></div>
-<div class="card"><h3>3. Centre Medico-Social Virginia Henderson</h3><p>Derriere Hotel Sidi - 698 65 02 10</p><a class="btn teal" href="tel:+237698650210">Appeler</a></div>
-<div class="card"><h3>4. Centre Medico Chirurgical Specialise de Bafoussam</h3><p>Maetur Kopchou - 233 44 59 58 / 661 76 77 98</p><a class="btn teal" href="tel:+237233445958">Appeler</a></div>
-<div class="card"><h3>5. Centre de Vaccination Internationale de Bafoussam</h3><p>Bafoussam - Vaccination, carnet jaune</p><a class="btn teal" href="tel:+237698285145">Demander numero via Nde Alain</a></div>
-<div class="card"><h3>6. Centre de Sante de Baleng</h3><p>Baleng - Bafoussam</p><a class="btn teal" href="tel:+237698285145">Demander numero via Nde Alain</a></div>
-<div class="card"><h3>7. Centre de Sante de Banengo</h3><p>Banengo - Bafoussam</p><a class="btn teal" href="tel:+237698285145">Demander numero via Nde Alain</a></div>
-<div class="card"><h3>8. Centre de Sante de Bamendzi</h3><p>Bamendzi - Bafoussam</p><a class="btn teal" href="tel:+237698285145">Demander numero via Nde Alain</a></div>
-<div class="card"><h3>9. Centre de Sante de Kamkop</h3><p>Kamkop - Bafoussam</p><a class="btn teal" href="tel:+237698285145">Demander numero via Nde Alain</a></div>
-<div id="centresExtra"></div></div>
-
-<div id="labos" class="s"><h2>Laboratoires Bafoussam</h2><input placeholder="Rechercher labo..." onkeyup="filterList(this,'labos')">
-<div class="card"><h3>1. CLAB-LABO</h3><p>Bafoussam - 233 02 57 28</p><a class="btn g" href="tel:+237233025728">Appeler</a></div>
-<div class="card"><h3>2. Laboratoire Bethanie</h3><p>Meleng, Mini Ferme - 670 44 41 69</p><a class="btn g" href="tel:+237670444169">Appeler</a></div>
-<div class="card"><h3>3. Laboratoire du CHR Bafoussam</h3><p>Kouekong - 673 26 73 97 - Biochimie, Hematologie, Bacteriologie 24h/24</p><a class="btn g" href="tel:+237673267397">Appeler CHR</a></div>
-<div class="card"><h3>4. Laboratoire de Baleng</h3><p>Baleng - Bafoussam</p><a class="btn g" href="tel:+237698285145">Demander numero via Nde Alain</a></div>
-<div class="card"><h3>5. Laboratoire SOS Ouest Sante</h3><p>Houassa - 233 44 64 47 - Automates hemogramme</p><a class="btn g" href="tel:+237233446447">Appeler</a></div>
-<div class="card"><h3>6. Laboratoire ACODESS</h3><p>Kankop - 696 90 33 38 - Biochimie, Hematologie, Serologie</p><a class="btn g" href="tel:+237696903338">Appeler</a></div>
-<div class="card"><h3>7. Centre de Radiologie et Imagerie Medicale de lOuest - CRIMO</h3><p>Ndiangdam - IRM, Scanner 64 barettes, Echographie, Mammographie</p><a class="btn g" href="tel:+237698285145">Demander numero via Nde Alain</a></div>
-<div class="card"><h3>8. Cabinet Dentaire SMILE</h3><p>Bafoussam - 233 44 45 68 / 691 63 58 93</p><a class="btn g" href="tel:+237233444568">Appeler</a></div>
-<div id="labosExtra"></div></div>
-
-<div id="livraisons" class="s"><h2>Livraisons Medicaments</h2><div class="card"><p>WhatsApp Livraison <b>698 66 18 35</b> - Partout a Bafoussam</p><input id="ln" placeholder="Ton nom"><input id="lt" placeholder="Ton telephone"><input id="la" placeholder="Ton adresse ex Tamdja"><textarea id="lm" placeholder="Medicaments ex Paracetamol 2 boites"></textarea><button class="btn p" onclick="doOrder()">Commander sur WhatsApp</button></div><div class="card"><h3>Livreurs par zone</h3><p>Centre-ville : Tamdja, Marche A - 698 66 18 35</p><p>Nord : Kamkop, Kankop - 698 66 18 35</p><p>Sud : Bamendzi, Banengo - 698 66 18 35</p><p>Baleng / Meleng - 698 66 18 35</p></div></div>
-<div id="urgence" class="s"><div class="card" style="text-align:center"><h2>URGENCE</h2><h1 style="color:#e11d48">15 / 112</h1><p>CHR Bafoussam : 673 26 73 97<br>Hopital Baptiste : 677 97 93 70<br>SOS Ouest : 233 44 64 47</p><a class="btn r" href="tel:112">Appeler urgences 112</a><a class="btn b" href="tel:+237673267397">Appeler CHR</a></div></div>
-</div>
-<div style="background:#0b1a12;color:#ddd;text-align:center;padding:18px;margin-top:15px">Sante Bafoussam<br>Delegue Nde Alain 698 28 51 45 - Livraison 698 66 18 35<br>2026 Sante Bafoussam - Tous les numeros a confirmer par appel avant deplacement</div>
-<script>
-var MDP = "TON_MOT_DE_PASSE_ICI";
-function showPage(id){
-  var all=document.querySelectorAll('.s');
-  for(var i=0;i<all.length;i++){all[i].classList.remove('show');}
-  var el=document.getElementById(id); if(el){el.classList.add('show');}
-  var btns=document.querySelectorAll('nav button');
-  for(var j=0;j<btns.length;j++){btns[j].classList.remove('active');}
-  var b=document.getElementById('btn-'+id); if(b){b.classList.add('active');}
-  window.scrollTo(0,0);
-}
-function doSearch(){
-  var v=document.getElementById('search').value.toLowerCase();
-  if(v.indexOf('nde')>=0||v.indexOf('alain')>=0||v.indexOf('delegue')>=0){showPage('delegues');}
-  else if(v.indexOf('pharmacie')>=0||v.indexOf('salvia')>=0){showPage('pharmacies');}
-  else if(v.indexOf('hopital')>=0||v.indexOf('chr')>=0||v.indexOf('clinique')>=0){showPage('hopitaux');}
-  else if(v.indexOf('centre')>=0||v.indexOf('sante')>=0){showPage('centres');}
-  else if(v.indexOf('labo')>=0||v.indexOf('analyse')>=0){showPage('labos');}
-  else if(v.indexOf('livraison')>=0){showPage('livraisons');}
-}
-function filterList(input,sectionId){
-  var v=input.value.toLowerCase();
-  var cards=document.querySelectorAll('#'+sectionId+' .card');
-  for(var i=0;i<cards.length;i++){ cards[i].style.display=cards[i].innerText.toLowerCase().indexOf(v)>=0?'block':'none'; }
-}
-function doOrder(){
-  var n=document.getElementById('ln').value; var t=document.getElementById('lt').value; var a=document.getElementById('la').value; var m=document.getElementById('lm').value;
-  if(!n||!t||!a||!m){alert('Remplis nom, telephone, adresse et medicaments'); return;}
-  var msg='COMMANDE - Nom: '+n+' Tel: '+t+' Adresse: '+a+' Medicaments: '+m;
-  window.open('https://wa.me/237698661835?text='+encodeURIComponent(msg),'_blank');
-}
-function openPatron(){
-  var mot=prompt('Mot de passe Patron :');
-  if(mot===MDP){document.getElementById('patronBox').style.display='block'; showPage('accueil'); alert('Bienvenue Patron');}
-  else{alert('Mot de passe incorrect');}
-}
-function closePatron(){document.getElementById('patronBox').style.display='none';}
-function addItem(){
-  var n=document.getElementById('newNom').value; var l=document.getElementById('newLieu').value; var t=document.getElementById('newTel').value; var type=document.getElementById('newType').value;
-  if(!n||!l){alert('Remplis nom et lieu'); return;}
-  var d=document.createElement('div'); d.className='card'; d.innerHTML='<h3>'+n+'</h3><p>'+l+'<br>Tel '+t+'</p>
+<div class="card" style="text-align:center"><h2>Tu cherches quoi a Bafoussam ?</h2><input id="search" placeholder="Rechercher Salvia, CHR, Nde Alain..." onkeyup="doSearch()"><p>22 Pharmacies - 14 Hopitaux - 9 Centres - 8 Labos</p></div>
+<div class="card" style="border:3px solid #0a5ac2;background:#eff6ff"><h2 style="color:#0a5ac2;margin:0">Delegue Medical Officiel</h2><h3 style="font-size:26px">Nde Alain</h3><p>Bafoussam - Toutes zones - WhatsApp 698 28 51 45</p><a class="btn g" href="https://wa.me/237698285145?text=Bonjour%20Monsieur%20Nde%20Alain">Contacter Nde Alain</a><a class="btn b" href="tel:+237698285145">Appeler 698 28 51 45</a></div>
+<div class="card"><h3>Pharmacie La Salvia</h3><p>Pharmacie de reference</p><button class="btn o" onclick="showPage('pharmacies')">Voir les 22 pharmacies</button></div>
+<div class="card"><h3>CHR Bafoussam</h3><p>Kouekong - 673 26 73 97</p><a class="btn g"
