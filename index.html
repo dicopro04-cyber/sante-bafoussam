@@ -3,14 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Santé Bafoussam - Médecins, Pharmacies, Cliniques, Hôpitaux</title>
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta http-equiv="Pragma" content="no-cache">
-<meta http-equiv="Expires" content="0">
-<script>
-if (!window.location.search.includes('t=')) { window.location.replace(window.location.pathname + '?t=' + Date.now()); }
-if ('serviceWorker' in navigator) { navigator.serviceWorker.getRegistrations().then(r => r.forEach(reg => reg.unregister())); }
-</script>
+<title>Santé Bafoussam - Pharmacies, Hôpitaux, Délégués, Livraisons</title>
 <style>
 *{box-sizing:border-box} body{font-family:Arial,sans-serif;margin:0;background:#eef3f6;color:#1a1a1a}
 header{background:linear-gradient(135deg,#0a7a42,#0aa35a);color:white;padding:16px 12px;text-align:center;position:sticky;top:0;z-index:50}
@@ -23,32 +16,39 @@ nav button.active{background:#0a7a42;color:#fff}
 .hero{background:#fff;border-radius:18px;padding:20px;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.07)}
 .hero h2{margin:0;color:#0a7a42} .hero input{width:100%;padding:13px;border:2px solid #e5e5e5;border-radius:12px;font-size:16px;margin-top:12px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-.card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 3px 14px rgba(0,0,0,.07);text-align:left}
+.card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 3px 14px rgba(0,0,0,.07);text-align:left;position:relative}
 .card h3{margin:0 0 6px;color:#111} .card p{margin:4px 0;font-size:14px;color:#555}
 .badge{display:inline-block;background:#e6f7ee;color:#0a7a42;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:800}
-.badge.orange{background:#fff0dd;color:#c2410c} .badge.red{background:#ffe4e6;color:#be123c} .badge.blue{background:#dbeafe;color:#1d4ed8}
+.badge.orange{background:#fff0dd;color:#c2410c} .badge.red{background:#ffe4e6;color:#be123c} .badge.blue{background:#dbeafe;color:#1d4ed8} .badge.grey{background:#f1f5f9;color:#475569} .badge.purple{background:#ede9fe;color:#6d28d9}
 .btn{width:100%;padding:12px;border:none;border-radius:11px;font-weight:800;cursor:pointer;font-size:15px;margin-top:8px;display:block;text-align:center;text-decoration:none}
-.btn-green{background:#0a7a42;color:#fff} .btn-orange{background:#ff7a00;color:#fff} .btn-blue{background:#0a5ac2;color:#fff} .btn-dark{background:#111;color:#fff} .btn-red{background:#e11d48;color:#fff} .btn-ghost{background:#f1f5f9;color:#111}
+.btn-green{background:#0a7a42;color:#fff} .btn-orange{background:#ff7a00;color:#fff} .btn-blue{background:#0a5ac2;color:#fff} .btn-dark{background:#111;color:#fff} .btn-red{background:#e11d48;color:#fff} .btn-ghost{background:#f1f5f9;color:#111} .btn-purple{background:#7c3aed;color:#fff}
+.btn-small{padding:8px;font-size:13px;display:inline-block;width:49%;margin-top:6px}
 .section{display:none} .section.show{display:block}
 input,select,textarea{width:100%;padding:12px;border:1.5px solid #ddd;border-radius:11px;margin:6px 0;font-size:15px}
 .urgence{background:#fff1f2;border:2px solid #fecdd3;border-radius:16px;padding:18px;text-align:center}
+.livraison-box{background:#fff7ed;border:2px solid #ffedd5;border-radius:16px;padding:18px}
 footer{background:#0b1a12;color:#d1d5db;text-align:center;padding:26px 14px;margin-top:25px} footer b{color:#fff}
-#panel-patron{display:none;background:#fff;border-radius:18px;padding:20px;margin-top:16px;box-shadow:0 8px 25px rgba(0,0,0,.15);border:2px solid #111}
-.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
-.chips span{background:#e6f7ee;color:#0a7a42;padding:7px 12px;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer}
+#panel-patron{display:none;background:#fff;border-radius:18px;padding:20px;margin-top:16px;box-shadow:0 8px 25px rgba(0,0,0,.15);border:3px solid #111}
+.patron-tab{display:flex;gap:8px;flex-wrap:wrap} .patron-tab button{flex:1;padding:10px;border-radius:10px;border:1px solid #111;background:#f1f5f9;font-weight:800;cursor:pointer}
+.patron-tab button.active{background:#111;color:#fff}
+.patron-tools{display:none} .patron-tools button{width:auto;display:inline-block;padding:6px 10px;font-size:12px;margin:3px 2px;border-radius:8px;border:none;cursor:pointer;font-weight:800}
+.edit-btn{background:#f59e0b;color:#fff} .del-btn{background:#e11d48;color:#fff}
+body.mode-patron .patron-tools{display:block}
 @media(max-width:650px){.grid{grid-template-columns:1fr} nav{top:112px}}
 </style>
 </head>
 <body>
 
-<div class="topbar">📍 Bafoussam, Ouest - Cameroun • 🚨 Urgence : 112 / 15 • 🕐 Ouvert 24h/24 pour les urgences</div>
-<header><h1>🏥 Santé Bafoussam</h1><p>La santé à Bafoussam, simple, rapide et fiable — Médecins • Pharmacies • Cliniques • Labos</p></header>
+<div class="topbar">📍 Bafoussam, Ouest - Cameroun • 🚨 Urgence : 112 / 15 • 🛵 Livraison : <span id="topLivNum">698 66 18 35</span></div>
+<header><h1>🏥 Santé Bafoussam</h1><p>Pharmacies • Hôpitaux • Délégués Médicaux • Livraisons</p></header>
 
 <nav>
 <button class="active" onclick="show('accueil',this)">🏠 Accueil</button>
 <button onclick="show('medecins',this)">👨‍⚕️ Médecins</button>
 <button onclick="show('pharmacies',this)">💊 Pharmacies</button>
-<button onclick="show('cliniques',this)">🏥 Cliniques & Hôpitaux</button>
+<button onclick="show('cliniques',this)">🏥 Cliniques</button>
+<button onclick="show('delegues',this)">👔 Délégués</button>
+<button onclick="show('livraisons',this)">🛵 Livraisons</button>
 <button onclick="show('labos',this)">🧪 Labos</button>
 <button onclick="show('rdv',this)">📅 Rendez-vous</button>
 <button onclick="show('urgence',this)">🚨 Urgence</button>
@@ -57,146 +57,131 @@ footer{background:#0b1a12;color:#d1d5db;text-align:center;padding:26px 14px;marg
 
 <div class="container">
 
-<!-- ACCUEIL -->
 <div id="accueil" class="section show">
 <div class="hero">
 <h2>Tu cherches quoi aujourd'hui à Bafoussam ?</h2>
-<p>Plus de 120 professionnels de santé vérifiés près de chez toi.</p>
-<input id="recherche" placeholder="🔍 Rechercher : pharmacie, médecin, clinique..." onkeyup="rechercherGlobal()">
-<div class="chips"><span onclick="show('pharmacies',null)">💊 Toutes les Pharmacies</span><span onclick="show('cliniques',null)">🏥 Tous les Hôpitaux</span><span onclick="show('medecins',null)">👨‍⚕️ Tous les Médecins</span><span onclick="show('labos',null)">🧪 Tous les Labos</span></div>
-</div>
-
-<h2 style="color:#0a7a42">⭐ Les plus demandés</h2>
+<input id="recherche" placeholder="🔍 Rechercher : Salvia, Nde Alain, livraison..." onkeyup="rechercherGlobal()">
+<p style="margin-top:12px">⭐ <b>Pharmacie La Salvia</b> • 🛵 <b>Livraison : <span class="livNumAffiche">698 66 18 35</span></b> • 👔 <b>Délégué : Nde Alain</b></p>
 <div class="grid">
-<div class="card"><h3>💊 Pharmacie du Centre - DE GARDE</h3><p>📍 Centre-ville Bafoussam • Ouverte 24h/24</p><p><span class="badge orange">De garde aujourd'hui</span></p><a class="btn btn-orange" href="tel:+237690000000">📞 Appeler la pharmacie</a><button class="btn btn-ghost" onclick="show('pharmacies',null)">Voir toutes les pharmacies</button></div>
-<div class="card"><h3>🏥 Hôpital Régional de Bafoussam</h3><p>📍 Quartier Administratif • Urgences 24h/24</p><p><span class="badge red">Urgences 24h</span></p><a class="btn btn-blue" href="tel:+237233441515">📞 Appeler l'hôpital</a><button class="btn btn-ghost" onclick="show('cliniques',null)">Voir tous les hôpitaux</button></div>
-<div class="card"><h3>👨‍⚕️ Dr. Kamga - Généraliste</h3><p>📍 Marché A • 5 000 FCFA • 8h-18h</p><a class="btn btn-green" href="tel:+237690111111">📞 Appeler le médecin</a><button class="btn btn-ghost" onclick="show('rdv',null)">Prendre Rendez-vous</button></div>
-<div class="card"><h3>🧪 Labo Santé Plus</h3><p>📍 Centre-ville • Prise de sang • Résultats 24h</p><a class="btn btn-green" href="tel:+237690222222">📞 Appeler le labo</a><button class="btn btn-ghost" onclick="show('labos',null)">Voir tous les labos</button></div>
+<div class="card"><h3>💊 Pharmacie La Salvia</h3><p>📍 Bafoussam • Pharmacie de référence</p><p>📞 <span id="salviaNumAffiche">À confirmer</span></p><button class="btn btn-orange" onclick="show('pharmacies',null)">Voir Salvia</button><div class="patron-tools"><button class="edit-btn" onclick="modifierSalvia()">✏️ Modifier Salvia</button></div></div>
+<div class="card"><h3>🛵 Livraison Médicaments</h3><p>📞 WhatsApp : <span class="livNumAffiche">698 66 18 35</span></p><button class="btn btn-purple" onclick="show('livraisons',null)">Commander une livraison</button></div>
+<div class="card" style="border:2px solid #0a5ac2"><h3>👔 Délégué : Nde Alain</h3><p>📞 WhatsApp : <span id="delegueNumAffiche">698 28 51 45</span></p><a class="btn btn-green" href="https://wa.me/237698285145?text=Bonjour%20Monsieur%20Nde%20Alain">💬 Contacter Nde Alain</a><div class="patron-tools"><button class="edit-btn" onclick="modifierDeleguePrincipal()">✏️ Modifier Nde Alain</button></div></div>
+<div class="card"><h3>🏥 CHR Bafoussam</h3><p>📞 673 26 73 97 • Urgences 24h</p><a class="btn btn-green" href="tel:+237673267397">📞 Appeler CHR</a></div>
+</div>
 </div>
 
+<!-- PANEL PATRON COMPLET -->
 <div id="panel-patron">
-<h2>👑 Panel Patron</h2>
-<p>Bienvenue Patron. Mot de passe : <b>F06111992Dic</b></p>
-<input id="nouveauNom" placeholder="Nom ex: Pharmacie du Marché">
-<input id="nouveauLieu" placeholder="Quartier ex: Marché A">
-<input id="nouveauTel" placeholder="Téléphone ex: 690000000">
-<select id="typeAjout"><option>Pharmacie</option><option>Médecin</option><option>Clinique / Hôpital</option><option>Laboratoire</option></select>
+<h2>👑 Panel Patron - Tout Modifier</h2>
+<p style="background:#fef3c7;padding:10px;border-radius:10px">✅ Tu es en mode Patron. Tu peux maintenant Modifier / Supprimer chaque carte sur le site. Les boutons ✏️ 🗑️ apparaissent sur toutes les cartes.</p>
+<div class="patron-tab">
+<button class="active" onclick="ongletPatron('ajout',this)">➕ Ajouter</button>
+<button onclick="ongletPatron('parametres',this)">⚙️ Paramètres</button>
+<button onclick="ongletPatron('securite',this)">🔒 Mot de passe</button>
+</div>
+
+<div id="tab-ajout">
+<h3>➕ Ajouter un établissement / délégué / livreur</h3>
+<input id="nouveauNom" placeholder="Nom ex: Pharmacie La Salvia / Nde Alain">
+<input id="nouveauLieu" placeholder="Quartier / Zone ex: Tamdja, Kamkop">
+<input id="nouveauTel" placeholder="Téléphone ex: 698285145">
+<input id="nouveauExtra" placeholder="Extra ex: Laboratoire / Spécialité">
+<select id="typeAjout"><option>Pharmacie</option><option>Médecin</option><option>Clinique / Hôpital</option><option>Laboratoire</option><option>Délégué Médical</option><option>Livreur</option></select>
 <button class="btn btn-dark" onclick="ajouterEtablissement()">+ Ajouter au site</button>
 <p id="statPatron" style="font-weight:800;color:#0a7a42"></p>
-<button class="btn btn-red" onclick="document.getElementById('panel-patron').style.display='none'">Fermer</button>
+</div>
+
+<div id="tab-parametres" style="display:none">
+<h3>⚙️ Paramètres principaux - Change les numéros ici</h3>
+<label>Numéro Pharmacie La Salvia :</label><input id="paramSalvia" value="À confirmer" placeholder="Ex: 699000000">
+<label>Nom Délégué Principal :</label><input id="paramDelegueNom" value="Nde Alain">
+<label>Numéro WhatsApp Délégué Principal :</label><input id="paramDelegueTel" value="698285145">
+<label>Numéro WhatsApp Livraison :</label><input id="paramLivraison" value="698661835">
+<button class="btn btn-green" onclick="sauvegarderParametres()">💾 Sauvegarder les paramètres</button>
+<p style="font-size:13px;color:#666">⚠️ Pour que ça reste définitif pour tout le monde, après avoir changé ici, tu dois aussi changer dans GitHub > index.html. Mais pour tester tout de suite, ça marche.</p>
+</div>
+
+<div id="tab-securite" style="display:none">
+<h3>🔒 Changer ton mot de passe Patron</h3>
+<label>Ancien mot de passe :</label><input id="ancienMdp" type="password" placeholder="Ancien mot de passe">
+<label>Nouveau mot de passe :</label><input id="nouveauMdp" type="password" placeholder="Nouveau mot de passe secret">
+<button class="btn btn-red" onclick="changerMotDePasse()">🔒 Changer le mot de passe</button>
+<p id="statMdp" style="font-weight:800"></p>
+<p style="font-size:13px;color:#e11d48">⚠️ Ne partage jamais ton mot de passe. Si quelqu'un le connaît, change-le ici.</p>
+</div>
+
+<button class="btn btn-ghost" onclick="fermerPanelPatron()">Fermer le Panel - Quitter mode Patron</button>
 </div>
 </div>
 
-<!-- MEDECINS - LISTE COMPLETE -->
 <div id="medecins" class="section">
-<h2 style="color:#0a7a42">👨‍⚕️ Tous les Médecins à Bafoussam</h2>
-<p>Appuie sur <b>Appeler</b> pour joindre directement le médecin.</p>
+<h2 style="color:#0a7a42">👨‍⚕️ Médecins</h2>
 <div class="grid">
-<div class="card"><h3>Dr. Kamga - Généraliste</h3><p>📍 Marché A • ⭐ 4.8 • Fièvre, Paludisme, Tension</p><p><b>5 000 FCFA • 8h-18h</b></p><a class="btn btn-green" href="tel:+237690111111">📞 Appeler Dr. Kamga</a><button class="btn btn-ghost" onclick="show('rdv',null)">📅 Prendre RDV</button></div>
-<div class="card"><h3>Dr. Ngo - Pédiatre</h3><p>📍 Tougang • ⭐ 4.9 • Enfants 0-12 ans</p><p><b>7 000 FCFA • 9h-17h</b></p><a class="btn btn-green" href="tel:+237691222222">📞 Appeler Dr. Ngo</a><button class="btn btn-ghost" onclick="show('rdv',null)">📅 Prendre RDV</button></div>
-<div class="card"><h3>Dr. Fossi - Dentiste</h3><p>📍 Centre-ville • ⭐ 4.9 • Carie, Détartrage, Extraction</p><p><b>10 000 FCFA • Lun-Sam</b></p><a class="btn btn-green" href="tel:+237692333333">📞 Appeler Dr. Fossi</a><button class="btn btn-ghost" onclick="show('rdv',null)">📅 Prendre RDV</button></div>
-<div class="card"><h3>Dr. Mbarga - Gynécologue</h3><p>📍 Ndiandam • ⭐ 4.8 • Grossesse, Femmes</p><p><b>12 000 FCFA • Sur RDV</b></p><a class="btn btn-green" href="tel:+237693444444">📞 Appeler Dr. Mbarga</a><button class="btn btn-ghost" onclick="show('rdv',null)">📅 Prendre RDV</button></div>
-<div class="card"><h3>Dr. Tchoupo - Ophtalmologue</h3><p>📍 Djeleng • ⭐ 4.7 • Yeux, Lunettes</p><p><b>15 000 FCFA</b></p><a class="btn btn-green" href="tel:+237694555555">📞 Appeler Dr. Tchoupo</a><button class="btn btn-ghost" onclick="show('rdv',null)">📅 Prendre RDV</button></div>
-<div class="card"><h3>Dr. Fotso - Cardiologue</h3><p>📍 Clinique de l'Ouest • ⭐ 4.9 • Cœur, Tension</p><p><b>20 000 FCFA</b></p><a class="btn btn-green" href="tel:+237695666666">📞 Appeler Dr. Fotso</a><button class="btn btn-ghost" onclick="show('rdv',null)">📅 Prendre RDV</button></div>
+<div class="card"><h3>Cabinet Dentaire Smile</h3><p>📍 Bafoussam • Dentiste</p><p>📞 233 44 45 68 / 691 63 58 93</p><a class="btn btn-green" href="tel:+237233444568">📞 Appeler</a><div class="patron-tools"><button class="edit-btn" onclick="modifierCarte(this)">✏️ Modifier</button><button class="del-btn" onclick="supprimerCarte(this)">🗑️ Supprimer</button></div></div>
 </div>
 </div>
 
-<!-- PHARMACIES - LISTE COMPLETE BAFUSSAM -->
 <div id="pharmacies" class="section">
-<h2 style="color:#0a7a42">💊 Toutes les Pharmacies de Bafoussam</h2>
-<p><span class="badge orange">🟢 De garde aujourd'hui : Pharmacie du Centre - 24h/24</span></p>
+<h2 style="color:#0a7a42">💊 Pharmacies - Par ordre alphabétique</h2>
 <div class="grid">
-<div class="card"><h3>Pharmacie du Centre</h3><p>📍 Centre-ville • Ouverte 24h/24 • ⭐ 4.9</p><p>📞 690 00 00 00 • Livraison possible</p><p><span class="badge orange">De garde</span></p><a class="btn btn-orange" href="tel:+237690000000">📞 Appeler maintenant</a><a class="btn btn-ghost" href="https://wa.me/237690000000">💬 WhatsApp</a></div>
-<div class="card"><h3>Pharmacie de la Paix</h3><p>📍 Marché B • 7h-22h • ⭐ 4.8</p><p>📞 691 11 11 11</p><a class="btn btn-orange" href="tel:+237691111111">📞 Appeler maintenant</a><a class="btn btn-ghost" href="https://wa.me/237691111111">💬 WhatsApp</a></div>
-<div class="card"><h3>Pharmacie Sainte Famille</h3><p>📍 Ndiandam • 8h-20h • ⭐ 4.7</p><p>📞 692 22 22 22</p><a class="btn btn-orange" href="tel:+237692222222">📞 Appeler maintenant</a><a class="btn btn-ghost" href="https://wa.me/237692222222">💬 WhatsApp</a></div>
-<div class="card"><h3>Pharmacie de l'Ouest</h3><p>📍 Tougang • 7h30-21h • ⭐ 4.6</p><p>📞 693 33 33 33</p><a class="btn btn-orange" href="tel:+237693333333">📞 Appeler maintenant</a><a class="btn btn-ghost" href="https://wa.me/237693333333">💬 WhatsApp</a></div>
-<div class="card"><h3>Pharmacie du Marché A</h3><p>📍 Marché A • 7h-21h • ⭐ 4.7</p><p>📞 694 44 44 44</p><a class="btn btn-orange" href="tel:+237694444444">📞 Appeler maintenant</a><a class="btn btn-ghost" href="https://wa.me/237694444444">💬 WhatsApp</a></div>
-<div class="card"><h3>Pharmacie de Djeleng</h3><p>📍 Djeleng • 8h-20h • ⭐ 4.5</p><p>📞 695 55 55 55</p><a class="btn btn-orange" href="tel:+237695555555">📞 Appeler maintenant</a><a class="btn btn-ghost" href="https://wa.me/237695555555">💬 WhatsApp</a></div>
-<div class="card"><h3>Pharmacie Saint Michel</h3><p>📍 Avenue des Banques • 8h-21h • ⭐ 4.8</p><p>📞 696 66 66 66</p><a class="btn btn-orange" href="tel:+237696666666">📞 Appeler maintenant</a><a class="btn btn-ghost" href="https://wa.me/237696666666">💬 WhatsApp</a></div>
-<div class="card"><h3>Pharmacie La Référence</h3><p>📍 Kamkop • 7h-22h • ⭐ 4.6</p><p>📞 697 77 77 77</p><a class="btn btn-orange" href="tel:+237697777777">📞 Appeler maintenant</a><a class="btn btn-ghost" href="https://wa.me/237697777777">💬 WhatsApp</a></div>
+<div class="card" style="border:2px solid #ff7a00"><h3>1. Pharmacie La Salvia ⭐</h3><p>📍 Bafoussam</p><p>📞 <span class="salviaTel">À confirmer</span></p><a class="btn btn-ghost" href="https://www.google.com/maps/search/Pharmacie+La+Salvia+Bafoussam" target="_blank">📍 Voir sur Maps</a><button class="btn btn-purple" onclick="commanderLivraison('Pharmacie La Salvia')">🛵 Livraison</button><div class="patron-tools"><button class="edit-btn" onclick="modifierSalvia()">✏️ Modifier Salvia</button></div></div>
+<div class="card"><h3>2. Pharmacie Amiènoise</h3><p>📍 Place des Fêtes</p><p>📞 233 44 51 10</p><a class="btn btn-orange" href="tel:+237233445110">📞 Appeler</a><button class="btn btn-purple" onclick="commanderLivraison('Pharmacie Amiènoise')">🛵 Livraison</button><div class="patron-tools"><button class="edit-btn" onclick="modifierCarte(this)">✏️ Modifier</button><button class="del-btn" onclick="supprimerCarte(this)">🗑️ Supprimer</button></div></div>
+<div class="card"><h3>3. Pharmacie Ange Gabriel</h3><p>📍 Feu Rouge</p><p>📞 233 44 18 33</p><a class="btn btn-orange" href="tel:+237233441833">📞 Appeler</a><button class="btn btn-purple" onclick="commanderLivraison('Pharmacie Ange Gabriel')">🛵 Livraison</button><div class="patron-tools"><button class="edit-btn" onclick="modifierCarte(this)">✏️ Modifier</button><button class="del-btn" onclick="supprimerCarte(this)">🗑️ Supprimer</button></div></div>
+<div class="card"><h3>4. Pharmacie Binam</h3><p>📍 Route Foumban</p><p>📞 233 44 25 55</p><a class="btn btn-orange" href="tel:+237233442555">📞 Appeler</a><button class="btn btn-purple" onclick="commanderLivraison('Pharmacie Binam')">🛵 Livraison</button><div class="patron-tools"><button class="edit-btn" onclick="modifierCarte(this)">✏️ Modifier</button><button class="del-btn" onclick="supprimerCarte(this)">🗑️ Supprimer</button></div></div>
+<div class="card"><h3>5. Pharmacie de l'Espérance</h3><p>📍 Route Mairie Rurale</p><p>📞 233 44 52 00</p><a class="btn btn-orange" href="tel:+237233445200">📞 Appeler</a><button class="btn btn-purple" onclick="commanderLivraison('Pharmacie de l\'Espérance')">🛵 Livraison</button><div class="patron-tools"><button class="edit-btn" onclick="modifierCarte(this)">✏️ Modifier</button><button class="del-btn" onclick="supprimerCarte(this)">🗑️ Supprimer</button></div></div>
+<div class="card"><h3>6. Pharmacie de la Mifi</h3><p>📍 Carrefour TOTAL</p><p>📞 233 44 11 63</p><a class="btn btn-orange" href="tel:+237233441163">📞 Appeler</a><button class="btn btn-purple" onclick="commanderLivraison('Pharmacie de la Mifi')">🛵 Livraison</button><div class="patron-tools"><button class="edit-btn" onclick="modifierCarte(this)">✏️ Modifier</button><button class="del-btn" onclick="supprimerCarte(this)">🗑️ Supprimer</button></div></div>
+<div class="card"><h3>7. Pharmacie des Montagnes</h3><p>📍 Bafoussam</p><p>📞 233 44 44 56</p><a class="btn btn-orange" href="tel:+237233444456">📞 Appeler</a><button class="btn btn-purple" onclick="commanderLivraison('Pharmacie des Montagnes')">🛵 Livraison</button><div class="patron-tools"><button class="edit-btn" onclick="modifierCarte(this)">✏️ Modifier</button><button class="del-btn" onclick="supprimerCarte(this)">🗑️ Supprimer</button></div></div>
+<div class="card"><h3>8. Pharmacie du Bénin</h3><p>📍 Carrefour Auberge</p><p>📞 699 92 59 12</p><a class="btn btn-orange" href="tel:+237699925912">📞 Appeler</a><button class="btn btn-purple" onclick="commanderLivraison('Pharmacie du Bénin')">🛵 Livraison</button><div class="patron-tools"><button class="edit-btn" onclick="modifierCarte(this)">✏️ Modifier</button><button class="del-btn" onclick="supprimerCarte(this)">🗑️ Supprimer</button></div></div>
+<div class="card"><h3>9. Pharmacie du Secours</h3><p>📍 Bafoussam</p><p>📞 699 84 06 38</p><a class="btn btn-orange" href="tel:+237699840638">📞 Appeler</a><button class="btn btn-purple" onclick="commanderLivraison('Pharmacie du Secours')">🛵 Livraison</button><div class="patron-tools"><button class="edit-btn" onclick="modifierCarte(this)">✏️ Modifier</button><button class="del-btn" onclick="supprimerCarte(this)">🗑️ Supprimer</button></div></div>
+<div class="card"><h3>10. Pharmacie Noubissi</h3><p>📍 Bafoussam</p><p>📞 677 30 72 52</p><a class="btn btn-orange" href="tel:+237677307252">📞 Appeler</a><button class="btn btn-purple" onclick="commanderLivraison('Pharmacie Noubissi')">🛵 Livraison</button><div class="patron-tools"><button class="edit-btn" onclick="modifierCarte(this)">✏️ Modifier</button><button class="del-btn" onclick="supprimerCarte(this)">🗑️ Supprimer</button></div></div>
 </div>
 </div>
 
-<!-- CLINIQUES & HOPITAUX - LISTE COMPLETE -->
 <div id="cliniques" class="section">
-<h2 style="color:#0a7a42">🏥 Tous les Hôpitaux & Cliniques à Bafoussam</h2>
+<h2 style="color:#0a7a42">🏥 Hôpitaux & Cliniques</h2>
 <div class="grid">
-<div class="card"><h3>Hôpital Régional de Bafoussam</h3><p>📍 Quartier Administratif • Hôpital public • Urgences 24h/24</p><p>⭐ 4.5 • Chirurgie, Maternité, Pédiatrie</p><p><span class="badge red">Urgences 24h</span></p><a class="btn btn-blue" href="tel:+237233441515">📞 Appeler l'hôpital</a><a class="btn btn-ghost" href="https://wa.me/237233441515">💬 WhatsApp</a></div>
-<div class="card"><h3>Hôpital de District de Bafoussam</h3><p>📍 Centre-ville • Hôpital public • 24h/24</p><p>⭐ 4.4 • Consultations, Hospitalisation</p><a class="btn btn-blue" href="tel:+237233441616">📞 Appeler l'hôpital</a><a class="btn btn-ghost" href="https://wa.me/237233441616">💬 WhatsApp</a></div>
-<div class="card"><h3>Clinique Sainte Marie</h3><p>📍 Tougang • Maternité, Chirurgie, Urgences</p><p>⭐ 4.7 • Hospitalisation possible</p><a class="btn btn-blue" href="tel:+237690123456">📞 Appeler la clinique</a><a class="btn btn-ghost" href="https://wa.me/237690123456">💬 WhatsApp</a></div>
-<div class="card"><h3>Clinique de l'Ouest</h3><p>📍 Centre-ville • Maternité, Pédiatrie, Échographie</p><p>⭐ 4.8</p><a class="btn btn-blue" href="tel:+237691234567">📞 Appeler la clinique</a><a class="btn btn-ghost" href="https://wa.me/237691234567">💬 WhatsApp</a></div>
-<div class="card"><h3>Clinique La Référence</h3><p>📍 Ndiandam • Cardiologie, Gynéco, Dentiste</p><p>⭐ 4.7</p><a class="btn btn-blue" href="tel:+237692345678">📞 Appeler la clinique</a><a class="btn btn-ghost" href="https://wa.me/237692345678">💬 WhatsApp</a></div>
-<div class="card"><h3>Polyclinique de Bafoussam</h3><p>📍 Marché B • Consultations générales, Labo</p><p>⭐ 4.6</p><a class="btn btn-blue" href="tel:+237693456789">📞 Appeler la polyclinique</a><a class="btn btn-ghost" href="https://wa.me/237693456789">💬 WhatsApp</a></div>
+<div class="card"><h3>Centre Hospitalier Régional de Bafoussam</h3><p>📍 Kouekong, route Foumban</p><p>📞 673 26 73 97 / 693 83 13 73</p><a class="btn btn-blue" href="tel:+237673267397">📞 Appeler 673 26 73 97</a><div class="patron-tools"><button class="edit-btn" onclick="modifierCarte(this)">✏️ Modifier</button><button class="del-btn" onclick="supprimerCarte(this)">🗑️ Supprimer</button></div></div>
+<div class="card"><h3>Clinique de l'Ouest</h3><p>📍 Kamkop</p><p>📞 699 81 72 66</p><a class="btn btn-blue" href="tel:+237699817266">📞 Appeler</a><div class="patron-tools"><button class="edit-btn" onclick="modifierCarte(this)">✏️ Modifier</button><button class="del-btn" onclick="supprimerCarte(this)">🗑️ Supprimer</button></div></div>
+<div class="card"><h3>Polyclinique La Bienveillance</h3><p>📍 Bamendzi III</p><p>📞 697 63 80 30</p><a class="btn btn-blue" href="tel:+237697638030">📞 Appeler</a><div class="patron-tools"><button class="edit-btn" onclick="modifierCarte(this)">✏️ Modifier</button><button class="del-btn" onclick="supprimerCarte(this)">🗑️ Supprimer</button></div></div>
+<div class="card"><h3>SOS Ouest Santé</h3><p>📍 Houassa</p><p>📞 233 44 64 47</p><a class="btn btn-blue" href="tel:+237233446447">📞 Appeler</a><div class="patron-tools"><button class="edit-btn" onclick="modifierCarte(this)">✏️ Modifier</button><button class="del-btn" onclick="supprimerCarte(this)">🗑️ Supprimer</button></div></div>
+<div class="card"><h3>Clinique ACODESS</h3><p>📍 Kankop</p><p>📞 696 90 33 38</p><a class="btn btn-blue" href="tel:+237696903338">📞 Appeler</a><div class="patron-tools"><button class="edit-btn" onclick="modifierCarte(this)">✏️ Modifier</button><button class="del-btn" onclick="supprimerCarte(this)">🗑️ Supprimer</button></div></div>
 </div>
 </div>
 
-<!-- LABOS -->
+<div id="delegues" class="section">
+<h2 style="color:#0a7a42">👔 Délégués Médicaux</h2>
+<input id="filtreDelegue" placeholder="🔍 Filtrer : Nde Alain..." onkeyup="filtrerDelegues()">
+<div class="grid" id="listeDelegues">
+<div class="card delegue-card" style="border:2px solid #0a5ac2"><h3>👔 <span class="delegueNom">Nde Alain</span> - Délégué Médical ⭐</h3><p>📍 Zone : Bafoussam</p><p>📞 WhatsApp : <span class="delegueTel">698 28 51 45</span></p><a class="btn btn-green" href="https://wa.me/237698285145?text=Bonjour%20Monsieur%20Nde%20Alain">💬 WhatsApp : 698 28 51 45</a><a class="btn btn-blue" href="tel:+237698285145">📞 Appeler 698 28 51 45</a><div class="patron-tools"><button class="edit-btn" onclick="modifierDeleguePrincipal()">✏️ Modifier Nde Alain</button><button class="del-btn" onclick="supprimerCarte(this)">🗑️ Supprimer</button></div></div>
+<div class="card delegue-card"><h3>👔 Délégué Zone Centre</h3><p>📍 Marché A, Tamdja</p><p>📞 À compléter</p><div class="patron-tools"><button class="edit-btn" onclick="modifierCarte(this)">✏️ Modifier</button><button class="del-btn" onclick="supprimerCarte(this)">🗑️ Supprimer</button></div></div>
+<div class="card delegue-card"><h3>👔 Délégué Zone Nord</h3><p>📍 Kamkop, Kankop</p><p>📞 À compléter</p><div class="patron-tools"><button class="edit-btn" onclick="modifierCarte(this)">✏️ Modifier</button><button class="del-btn" onclick="supprimerCarte(this)">🗑️ Supprimer</button></div></div>
+<div class="card delegue-card"><h3>👔 Délégué Zone Sud</h3><p>📍 Bamendzi, Banengo</p><p>📞 À compléter</p><div class="patron-tools"><button class="edit-btn" onclick="modifierCarte(this)">✏️ Modifier</button><button class="del-btn" onclick="supprimerCarte(this)">🗑️ Supprimer</button></div></div>
+</div>
+</div>
+
+<div id="livraisons" class="section">
+<h2 style="color:#7c3aed">🛵 Livraisons Médicaments</h2>
+<div class="livraison-box">
+<p>📞 <b>WhatsApp Livraison : <span class="livNumAffiche">698 66 18 35</span></b></p>
+<a class="btn btn-green" href="https://wa.me/237698661835?text=Bonjour%2C%20je%20veux%20commander%20une%20livraison">💬 WhatsApp Livraison</a>
+</div>
+<div class="grid">
+<div class="card">
+<h3>📦 Commander une livraison</h3>
+<label>Pharmacie :</label><select id="livPharmacie"><option>Pharmacie La Salvia</option><option>Pharmacie Binam</option><option>Pharmacie du Bénin</option><option>Pharmacie Noubissi</option><option>Pharmacie de l'Espérance</option><option>Pharmacie du Secours</option></select>
+<label>Nom complet *</label><input id="livNom" placeholder="Ton nom">
+<label>Téléphone *</label><input id="livTel" placeholder="Ex: 690000000">
+<label>Adresse *</label><input id="livAdresse" placeholder="Ex: Tamdja">
+<label>Médicaments *</label><textarea id="livMeds" placeholder="Ex: Paracétamol 2 boîtes..."></textarea>
+<label>Frais :</label><select id="livZone" onchange="calculFrais()"><option value="500">Centre-ville - 500 FCFA</option><option value="1000">Banengo / Bamendzi / Kamkop - 1000 FCFA</option><option value="1500">Baleng / Meleng - 1500 FCFA</option></select>
+<p><b>Frais : <span id="fraisAffiche">500 FCFA</span></b></p>
+<button class="btn btn-purple" onclick="commanderWhatsApp()">🛵 Commander sur WhatsApp</button>
+</div>
+<div class="card"><h3>🚴 Livreurs</h3><p><b>Centre-ville :</b> Tamdja, Marché A</p><p>📞 <span class="livNumAffiche">698 66 18 35</span></p><p><b>Nord :</b> Kamkop, Kankop</p><p>📞 <span class="livNumAffiche">698 66 18 35</span></p><p><b>Sud :</b> Bamendzi, Banengo</p><p>📞 <span class="livNumAffiche">698 66 18 35</span></p><div class="patron-tools"><button class="edit-btn" onclick="modifierLivraison()">✏️ Modifier numéro livraison</button></div></div>
+</div>
+</div>
+
 <div id="labos" class="section">
-<h2 style="color:#0a7a42">🧪 Tous les Laboratoires à Bafoussam</h2>
+<h2 style="color:#0a7a42">🧪 Laboratoires</h2>
 <div class="grid">
-<div class="card"><h3>Labo Santé Plus</h3><p>📍 Centre-ville • Prise de sang, Paludisme, VIH, Glycémie</p><p><b>Résultats en 24h</b></p><a class="btn btn-green" href="tel:+237690222222">📞 Appeler le labo</a></div>
-<div class="card"><h3>Labo de l'Ouest</h3><p>📍 Marché A • Analyses complètes, Échographie</p><p><b>Résultats rapides</b></p><a class="btn btn-green" href="tel:+237691333333">📞 Appeler le labo</a></div>
-<div class="card"><h3>Labo Clinique Sainte Marie</h3><p>📍 Tougang • Analyses, Bilan complet</p><a class="btn btn-green" href="tel:+237692444444">📞 Appeler le labo</a></div>
-</div>
-</div>
-
-<!-- RDV -->
-<div id="rdv" class="section">
-<div class="card" style="max-width:620px;margin:auto">
-<h2>📅 Prendre un Rendez-vous</h2>
-<input id="nomRdv" placeholder="Ton nom complet *">
-<input id="telRdv" placeholder="Ton WhatsApp ex: 690 00 00 00 *">
-<select id="medRdv"><option>Dr. Kamga - Généraliste</option><option>Dr. Ngo - Pédiatre</option><option>Dr. Fossi - Dentiste</option><option>Dr. Mbarga - Gynécologue</option><option>Dr. Tchoupo - Ophtalmo</option><option>Dr. Fotso - Cardiologue</option></select>
-<input type="date">
-<textarea placeholder="Décris ton problème..."></textarea>
-<button class="btn btn-green" onclick="alert('✅ Demande envoyée ! On te confirme sur WhatsApp.')">Envoyer la demande ✅</button>
-</div>
-</div>
-
-<!-- URGENCE -->
-<div id="urgence" class="section">
-<div class="urgence"><h2>🚨 URGENCE MÉDICALE ?</h2><p>Ne perds pas de temps.</p><h1 style="color:#e11d48">📞 15 / 112</h1><p>Hôpital Régional • Clinique Sainte Marie • 24h/24</p><a class="btn btn-red" href="tel:112">Appeler les urgences maintenant</a><br><a class="btn btn-blue" href="tel:+237233441515">📞 Appeler Hôpital Régional</a></div>
-</div>
-
-</div>
-
-<footer><b>🏥 Santé Bafoussam</b><br>Bafoussam, Région de l'Ouest - Cameroun<br>© 2026 Santé Bafoussam<br><br><button onclick="ouvrirPanelPatron()" style="background:#222;color:#fff;border:1px solid #555;padding:10px 18px;border-radius:25px;cursor:pointer;font-weight:800">🔐 Panel Patron</button></footer>
-
-<script>
-const MOT_DE_PASSE_PATRON = "F06111992Dic";
-function ouvrirPanelPatron(){
-  let mot = prompt("🔐 Entre le mot de passe Patron :");
-  if(mot === MOT_DE_PASSE_PATRON){
-    show('accueil',null);
-    document.getElementById('panel-patron').style.display='block';
-    window.scrollTo({top:0,behavior:'smooth'});
-    alert("Bienvenue Patron 👑");
-  } else { alert("❌ Mot de passe incorrect !"); }
-}
-function show(id,btn){
-  document.querySelectorAll('.section').forEach(s=>s.classList.remove('show'));
-  document.getElementById(id).classList.add('show');
-  if(btn){document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active')); btn.classList.add('active');}
-  window.scrollTo(0,0);
-}
-function rechercherGlobal(){
-  let v=document.getElementById('recherche').value.toLowerCase();
-  if(v.includes('pharmacie')) show('pharmacies',null);
-  else if(v.includes('hôpital')||v.includes('hopital')||v.includes('clinique')) show('cliniques',null);
-  else if(v.includes('labo')) show('labos',null);
-  else if(v.includes('medecin')||v.includes('docteur')||v.includes('dentiste')) show('medecins',null);
-}
-function ajouterEtablissement(){
-  let n=document.getElementById('nouveauNom').value; let l=document.getElementById('nouveauLieu').value; let t=document.getElementById('nouveauTel').value; let type=document.getElementById('typeAjout').value;
-  if(!n||!l){alert("Remplis nom et lieu");return;}
-  let cible = type==='Pharmacie' ? 'pharmacies' : type==='Médecin' ? 'medecins' : type==='Laboratoire' ? 'labos' : 'cliniques';
-  let div=document.createElement('div'); div.className='card';
-  div.innerHTML='<h3>'+n+'</h3><p>📍 '+l+'</p><p>📞 '+t+'</p><p><span class="badge">Nouveau - Ajouté par le Patron</span></p><a class="btn btn-green" href="tel:+237'+t+'">📞 Appeler maintenant</a>';
-  document.querySelector('#'+cible+' .grid').appendChild(div);
-  document.getElementById('statPatron').innerText="✅ Ajouté : "+n+" dans "+type;
-  alert("Ajouté avec succès dans "+type+" !");
-  show(cible,null);
-}
-</script>
-</body>
-</html>
+<div class="card"><h3>CLAB
