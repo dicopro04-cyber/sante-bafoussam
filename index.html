@@ -9,7 +9,7 @@ nav a{min-width:110px;min-height:48px;display:flex;align-items:center;justify-co
 .g{background:#0a7a42}.o{background:#ff7a00}.b{background:#0a5ac2}.p{background:#7c3aed}.d{background:#111}.r{background:#e11d48}.t{background:#0f766e}
 .s{display:none}.s:target{display:block}
 #accueil{display:block}
-body:has(#pharmacies:target) #accueil,body:has(#delegues:target) #accueil,body:has(#hopitaux:target) #accueil,body:has(#centres:target) #accueil,body:has(#labos:target) #accueil,body:has(#livraisons:target) #accueil,body:has(#urgence:target) #accueil{display:none}
+body:has(#pharmacies:target) #accueil,body:has(#delegues:target) #accueil,body:has(#hopitaux:target) #accueil,body:has(#centres:target) #accueil,body:has(#labos:target) #accueil,body:has(#livraisons:target) #accueil,body:has(#urgence:target) #accueil,body:has(#patron:target) #accueil{display:none}
 body:has(#pharmacies:target) #btn-pharmacies,body:has(#delegues:target) #btn-delegues,body:has(#hopitaux:target) #btn-hopitaux,body:has(#centres:target) #btn-centres,body:has(#labos:target) #btn-labos,body:has(#livraisons:target) #btn-livraisons,body:has(#urgence:target) #btn-urgence{background:#0a7a42;color:#fff}
 input,select,textarea{width:100%;padding:13px;border:1.5px solid #ddd;border-radius:11px;margin:6px 0;font-size:16px;box-sizing:border-box}
 </style></head><body>
@@ -24,7 +24,7 @@ input,select,textarea{width:100%;padding:13px;border:1.5px solid #ddd;border-rad
 <a id="btn-labos" href="#labos">Labos</a>
 <a id="btn-livraisons" href="#livraisons">Livraisons</a>
 <a id="btn-urgence" href="#urgence">Urgence</a>
-<a href="#patron">Patron</a>
+<a href="#" onclick="openPatron();return false;">Patron</a>
 </nav>
 <div class="c">
 <div id="accueil" class="s">
@@ -41,11 +41,12 @@ input,select,textarea{width:100%;padding:13px;border:1.5px solid #ddd;border-rad
 <div id="labos" class="s"><h2>Laboratoires - 8</h2><div id="listLabos"></div><a class="btn d" href="#accueil">Retour Accueil</a></div>
 <div id="livraisons" class="s"><h2>Livraisons</h2><div class="card"><p>WhatsApp <b>698 66 18 35</b></p><input id="ln" placeholder="Ton nom"><input id="lt" placeholder="Ton telephone"><input id="la" placeholder="Ton adresse"><textarea id="lm" placeholder="Medicaments"></textarea><a class="btn p" href="#" onclick="doOrder();return false;">Commander sur WhatsApp</a></div></div>
 <div id="urgence" class="s"><div class="card" style="text-align:center"><h2>URGENCE</h2><h1 style="color:#e11d48">15 / 112</h1><p>CHR 673 26 73 97 - Baptiste 677 97 93 70 - SOS Ouest 233 44 64 47</p><a class="btn r" href="tel:112">Appeler 112</a></div></div>
-<div id="patron" class="s"><div class="card" style="border:3px solid #111"><h2>Panel Patron</h2><p>Mot de passe : TON_MOT_DE_PASSE_ICI - change-le dans le code.</p><input id="newNom" placeholder="Nom"><input id="newLieu" placeholder="Lieu"><input id="newTel" placeholder="Tel"><select id="newType"><option>Delegue</option><option>Pharmacie</option><option>Hopital</option><option>Centre</option><option>Labo</option></select><a class="btn d" href="#" onclick="addItem();return false;">Ajouter</a><a class="btn r" href="#accueil">Fermer</a></div></div>
+<div id="patron" class="s"><div class="card" style="border:3px solid #111"><h2>Panel Patron - Bienvenue Patron</h2><p>Tu es en mode Patron. Tu peux ajouter un etablissement.</p><input id="newNom" placeholder="Nom"><input id="newLieu" placeholder="Lieu"><input id="newTel" placeholder="Tel"><select id="newType"><option>Delegue</option><option>Pharmacie</option><option>Hopital</option><option>Centre</option><option>Labo</option></select><a class="btn d" href="#" onclick="addItem();return false;">Ajouter</a><a class="btn r" href="#accueil">Fermer</a></div></div>
 </div>
 <div style="background:#0b1a12;color:#ddd;text-align:center;padding:18px;margin-top:15px">Sante Bafoussam - Nde Alain 698 28 51 45 - Livraison 698 66 18 35</div>
 <script>
-var MDP="TON_MOT_DE_PASSE_ICI";
+var MDP="F06111992Dic";
+function openPatron(){var mot=prompt('Mot de passe Patron :');if(mot===MDP){location.hash='patron';alert('Bienvenue Patron');}else{alert('Mot de passe incorrect');}}
 function doOrder(){var n=document.getElementById('ln').value,t=document.getElementById('lt').value,a=document.getElementById('la').value,m=document.getElementById('lm').value;if(!n||!t||!a||!m){alert('Remplis nom, telephone, adresse et medicaments');return;}window.open('https://wa.me/237698661835?text='+encodeURIComponent('COMMANDE Nom:'+n+' Tel:'+t+' Adresse:'+a+' Meds:'+m),'_blank');}
 function addItem(){var n=document.getElementById('newNom').value,l=document.getElementById('newLieu').value,t=document.getElementById('newTel').value,ty=document.getElementById('newType').value;if(!n||!l){alert('Remplis nom et lieu');return;}var d=document.createElement('div');d.className='card';d.innerHTML='<h3>'+n+'</h3><p>'+l+'<br>Tel '+t+'</p><a class="btn g" href="tel:+237'+t+'">Appeler</a>';if(ty==='Delegue'){document.getElementById('listDelegues').appendChild(d);location.hash='delegues';}if(ty==='Pharmacie'){document.getElementById('listPharmacies').appendChild(d);location.hash='pharmacies';}if(ty==='Hopital'){document.getElementById('listHopitaux').appendChild(d);location.hash='hopitaux';}if(ty==='Centre'){document.getElementById('listCentres').appendChild(d);location.hash='centres';}if(ty==='Labo'){document.getElementById('listLabos').appendChild(d);location.hash='labos';}}
 var PH=[["Pharmacie La Salvia","Bafoussam - Reference",""],["Pharmacie Amienoise","Place des Fetes","233445110"],["Pharmacie Ange Gabriel","Feu Rouge","233441833"],["Pharmacie Binam","Route Foumban","233442555"],["Pharmacie Esperance","Route Mairie Rurale","233445200"],["Pharmacie de la Mifi","Carrefour TOTAL","233441163"],["Pharmacie des Montagnes","Face UCCAO","233444456"],["Nouvelle Pharmacie du Benin","Carrefour Auberge","233441557"],["Pharmacie du Secours","En face COGENI","699840638"],["Pharmacie Noubissi","Bafoussam","677307252"],["Pharmacie Le Nectar","Haoussa Face Mosquee","243156256"],["Pharmacie Madelon","Bafoussam",""],["Pharmacie Americaine","Cami Toyota",""],["Nini Pharmacy","Rond-point BIAO",""],["Pharmacie Sainte Monique","Bafoussam",""],["Pharmacie Departementale","Place des Fetes",""],["Pharmacie des Martyrs","Carrefour BIAO",""],["Pharmacie de la Vision","Sens Interdit",""],["Pharmacie du Marche","Marche Bafoussam",""],["Pharmacie Amitie","Apres UBA Bank",""],["Pharmacie La Grace","Quartier Haoussa",""],["Pharmacie La Panacee","Institut Catholique",""]];
