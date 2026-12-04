@@ -3,29 +3,57 @@
 <style>
 body{font-family:Arial;margin:0;background:#eef3f6}header{background:#0a7a42;color:#fff;padding:16px;text-align:center}
 nav{display:flex;gap:8px;overflow-x:auto;padding:12px;background:#fff;position:sticky;top:0;z-index:99}
-nav button{min-width:110px;min-height:48px;border:2px solid #0a7a42;background:#fff;color:#0a7a42;padding:13px 14px;border-radius:25px;font-weight:800;font-size:16px}
-nav button.active{background:#0a7a42;color:#fff}
+nav a{min-width:110px;min-height:48px;display:flex;align-items:center;justify-content:center;border:2px solid #0a7a42;background:#fff;color:#0a7a42;padding:12px 14px;border-radius:25px;font-weight:800;font-size:16px;text-decoration:none}
 .c{max-width:950px;margin:auto;padding:12px}.card{background:#fff;border-radius:14px;padding:14px;margin-top:10px}
-.btn{width:100%;min-height:50px;padding:14px;border:none;border-radius:12px;font-weight:800;margin-top:8px;display:block;text-align:center;text-decoration:none;color:#fff;font-size:16px}
+.btn{width:100%;min-height:50px;padding:14px;border:none;border-radius:12px;font-weight:800;margin-top:8px;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;color:#fff;font-size:16px;box-sizing:border-box}
 .g{background:#0a7a42}.o{background:#ff7a00}.b{background:#0a5ac2}.p{background:#7c3aed}.d{background:#111}.r{background:#e11d48}.t{background:#0f766e}
-.s{display:none}.s.show{display:block}input,select,textarea{width:100%;padding:13px;border:1.5px solid #ddd;border-radius:11px;margin:6px 0;font-size:16px}
+.s{display:none}.s:target{display:block}
+#accueil{display:block}
+body:has(#pharmacies:target) #accueil,body:has(#delegues:target) #accueil,body:has(#hopitaux:target) #accueil,body:has(#centres:target) #accueil,body:has(#labos:target) #accueil,body:has(#livraisons:target) #accueil,body:has(#urgence:target) #accueil{display:none}
+body:has(#pharmacies:target) #btn-pharmacies,body:has(#delegues:target) #btn-delegues,body:has(#hopitaux:target) #btn-hopitaux,body:has(#centres:target) #btn-centres,body:has(#labos:target) #btn-labos,body:has(#livraisons:target) #btn-livraisons,body:has(#urgence:target) #btn-urgence{background:#0a7a42;color:#fff}
+input,select,textarea{width:100%;padding:13px;border:1.5px solid #ddd;border-radius:11px;margin:6px 0;font-size:16px;box-sizing:border-box}
 </style></head><body>
 <div style="background:#0b3d22;color:#fff;text-align:center;padding:8px;font-size:13px">Bafoussam - Urgence 112/15 - Livraison 698 66 18 35 - Nde Alain 698 28 51 45</div>
 <header><h1 style="margin:0">Sante Bafoussam</h1><p>Toutes Pharmacies - Hopitaux - Centres - Labos - Delegues</p></header>
 <nav>
-<button id="btn-accueil" class="active" onclick="showPage('accueil')">Accueil</button>
-<button id="btn-delegues" onclick="showPage('delegues')">Delegues</button>
-<button id="btn-pharmacies" onclick="showPage('pharmacies')">Pharmacies</button>
-<button id="btn-hopitaux" onclick="showPage('hopitaux')">Hopitaux</button>
-<button id="btn-centres" onclick="showPage('centres')">Centres</button>
-<button id="btn-labos" onclick="showPage('labos')">Labos</button>
-<button id="btn-livraisons" onclick="showPage('livraisons')">Livraisons</button>
-<button id="btn-urgence" onclick="showPage('urgence')">Urgence</button>
-<button onclick="openPatron()">Patron</button>
+<a id="btn-accueil" href="#accueil">Accueil</a>
+<a id="btn-delegues" href="#delegues">Delegues</a>
+<a id="btn-pharmacies" href="#pharmacies">Pharmacies</a>
+<a id="btn-hopitaux" href="#hopitaux">Hopitaux</a>
+<a id="btn-centres" href="#centres">Centres</a>
+<a id="btn-labos" href="#labos">Labos</a>
+<a id="btn-livraisons" href="#livraisons">Livraisons</a>
+<a id="btn-urgence" href="#urgence">Urgence</a>
+<a href="#patron">Patron</a>
 </nav>
 <div class="c">
-<div id="accueil" class="s show">
-<div class="card" style="text-align:center"><h2>Tu cherches quoi a Bafoussam ?</h2><input id="search" placeholder="Rechercher Salvia, CHR, Nde Alain..." onkeyup="doSearch()"><p>22 Pharmacies - 14 Hopitaux - 9 Centres - 8 Labos</p></div>
+<div id="accueil" class="s">
+<div class="card" style="text-align:center"><h2>Tu cherches quoi a Bafoussam ?</h2><p>22 Pharmacies - 14 Hopitaux - 9 Centres - 8 Labos</p></div>
 <div class="card" style="border:3px solid #0a5ac2;background:#eff6ff"><h2 style="color:#0a5ac2;margin:0">Delegue Medical Officiel</h2><h3 style="font-size:26px">Nde Alain</h3><p>Bafoussam - Toutes zones - WhatsApp 698 28 51 45</p><a class="btn g" href="https://wa.me/237698285145?text=Bonjour%20Monsieur%20Nde%20Alain">Contacter Nde Alain</a><a class="btn b" href="tel:+237698285145">Appeler 698 28 51 45</a></div>
-<div class="card"><h3>Pharmacie La Salvia</h3><p>Pharmacie de reference</p><button class="btn o" onclick="showPage('pharmacies')">Voir les 22 pharmacies</button></div>
-<div class="card"><h3>CHR Bafoussam</h3><p>Kouekong - 673 26 73 97</p><a class="btn g"
+<div class="card"><h3>Pharmacie La Salvia</h3><p>Pharmacie de reference</p><a class="btn o" href="#pharmacies">Voir les 22 pharmacies</a></div>
+<div class="card"><h3>CHR Bafoussam</h3><p>Kouekong - 673 26 73 97</p><a class="btn g" href="tel:+237673267397">Appeler CHR</a></div>
+<div class="card"><h3>Livraison</h3><p>WhatsApp 698 66 18 35</p><a class="btn p" href="#livraisons">Commander</a></div>
+</div>
+<div id="delegues" class="s"><h2>Delegues Medicaux</h2><div id="listDelegues"></div><a class="btn d" href="#accueil">Retour Accueil</a></div>
+<div id="pharmacies" class="s"><h2>Pharmacies Bafoussam - 22</h2><div id="listPharmacies"></div><a class="btn d" href="#accueil">Retour Accueil</a></div>
+<div id="hopitaux" class="s"><h2>Hopitaux et Cliniques - 14</h2><div id="listHopitaux"></div><a class="btn d" href="#accueil">Retour Accueil</a></div>
+<div id="centres" class="s"><h2>Centres de Sante - 9</h2><div id="listCentres"></div><a class="btn d" href="#accueil">Retour Accueil</a></div>
+<div id="labos" class="s"><h2>Laboratoires - 8</h2><div id="listLabos"></div><a class="btn d" href="#accueil">Retour Accueil</a></div>
+<div id="livraisons" class="s"><h2>Livraisons</h2><div class="card"><p>WhatsApp <b>698 66 18 35</b></p><input id="ln" placeholder="Ton nom"><input id="lt" placeholder="Ton telephone"><input id="la" placeholder="Ton adresse"><textarea id="lm" placeholder="Medicaments"></textarea><a class="btn p" href="#" onclick="doOrder();return false;">Commander sur WhatsApp</a></div></div>
+<div id="urgence" class="s"><div class="card" style="text-align:center"><h2>URGENCE</h2><h1 style="color:#e11d48">15 / 112</h1><p>CHR 673 26 73 97 - Baptiste 677 97 93 70 - SOS Ouest 233 44 64 47</p><a class="btn r" href="tel:112">Appeler 112</a></div></div>
+<div id="patron" class="s"><div class="card" style="border:3px solid #111"><h2>Panel Patron</h2><p>Mot de passe : TON_MOT_DE_PASSE_ICI - change-le dans le code.</p><input id="newNom" placeholder="Nom"><input id="newLieu" placeholder="Lieu"><input id="newTel" placeholder="Tel"><select id="newType"><option>Delegue</option><option>Pharmacie</option><option>Hopital</option><option>Centre</option><option>Labo</option></select><a class="btn d" href="#" onclick="addItem();return false;">Ajouter</a><a class="btn r" href="#accueil">Fermer</a></div></div>
+</div>
+<div style="background:#0b1a12;color:#ddd;text-align:center;padding:18px;margin-top:15px">Sante Bafoussam - Nde Alain 698 28 51 45 - Livraison 698 66 18 35</div>
+<script>
+var MDP="TON_MOT_DE_PASSE_ICI";
+function doOrder(){var n=document.getElementById('ln').value,t=document.getElementById('lt').value,a=document.getElementById('la').value,m=document.getElementById('lm').value;if(!n||!t||!a||!m){alert('Remplis nom, telephone, adresse et medicaments');return;}window.open('https://wa.me/237698661835?text='+encodeURIComponent('COMMANDE Nom:'+n+' Tel:'+t+' Adresse:'+a+' Meds:'+m),'_blank');}
+function addItem(){var n=document.getElementById('newNom').value,l=document.getElementById('newLieu').value,t=document.getElementById('newTel').value,ty=document.getElementById('newType').value;if(!n||!l){alert('Remplis nom et lieu');return;}var d=document.createElement('div');d.className='card';d.innerHTML='<h3>'+n+'</h3><p>'+l+'<br>Tel '+t+'</p><a class="btn g" href="tel:+237'+t+'">Appeler</a>';if(ty==='Delegue'){document.getElementById('listDelegues').appendChild(d);location.hash='delegues';}if(ty==='Pharmacie'){document.getElementById('listPharmacies').appendChild(d);location.hash='pharmacies';}if(ty==='Hopital'){document.getElementById('listHopitaux').appendChild(d);location.hash='hopitaux';}if(ty==='Centre'){document.getElementById('listCentres').appendChild(d);location.hash='centres';}if(ty==='Labo'){document.getElementById('listLabos').appendChild(d);location.hash='labos';}}
+var PH=[["Pharmacie La Salvia","Bafoussam - Reference",""],["Pharmacie Amienoise","Place des Fetes","233445110"],["Pharmacie Ange Gabriel","Feu Rouge","233441833"],["Pharmacie Binam","Route Foumban","233442555"],["Pharmacie Esperance","Route Mairie Rurale","233445200"],["Pharmacie de la Mifi","Carrefour TOTAL","233441163"],["Pharmacie des Montagnes","Face UCCAO","233444456"],["Nouvelle Pharmacie du Benin","Carrefour Auberge","233441557"],["Pharmacie du Secours","En face COGENI","699840638"],["Pharmacie Noubissi","Bafoussam","677307252"],["Pharmacie Le Nectar","Haoussa Face Mosquee","243156256"],["Pharmacie Madelon","Bafoussam",""],["Pharmacie Americaine","Cami Toyota",""],["Nini Pharmacy","Rond-point BIAO",""],["Pharmacie Sainte Monique","Bafoussam",""],["Pharmacie Departementale","Place des Fetes",""],["Pharmacie des Martyrs","Carrefour BIAO",""],["Pharmacie de la Vision","Sens Interdit",""],["Pharmacie du Marche","Marche Bafoussam",""],["Pharmacie Amitie","Apres UBA Bank",""],["Pharmacie La Grace","Quartier Haoussa",""],["Pharmacie La Panacee","Institut Catholique",""]];
+var HO=[["CHR Bafoussam - Hopital Regional","Kouekong route Foumban - Urgences 24h","673267397"],["Hopital de District de Bafoussam","Bafoussam Centre","233441211"],["Hopital Baptiste Bafoussam","Nouvelle Route Eveche - 97 lits","677979370"],["Hopital Protestant de Bafoussam","Bafoussam","233441211"],["Hopital ACHA","Bafoussam",""],["Clinique de lOuest","Kamkop / Haoussa","699817266"],["Polyclinique La Bienveillance","Bamendzi","697638030"],["SOS Ouest Sante","Route Bamenda Houassa - 50 lits","233446447"],["Clinique ACODESS","Kankop Carrefour Mairie Rurale","696903338"],["Clinique Saint Pierre","Bafoussam",""],["Clinique Saint Michel","Bafoussam",""],["Clinique Ange Clemence","Kamkop","683433269"],["Afya Memorial Clinic","Carrefour TPO Derriere Usine","697181890"],["MediClinic Bafoussam","Bafoussam",""]];
+var CE=[["Centre Medical Catholique Saint Dominique","Bafoussam","677388613"],["Centre Hospitalier et Communautaire","Bafoussam","699966167"],["Centre Medico-Social Virginia Henderson","Derriere Hotel Sidi","698650210"],["Centre Medico Chirurgical Specialise","Maetur Kopchou","233445958"],["Centre de Vaccination Internationale","Bafoussam",""],["Centre de Sante de Baleng","Baleng",""],["Centre de Sante de Banengo","Banengo",""],["Centre de Sante de Bamendzi","Bamendzi",""],["Centre de Sante de Kamkop","Kamkop",""]];
+var LA=[["CLAB-LABO","Bafoussam","233025728"],["Laboratoire Bethanie","Meleng Mini Ferme","670444169"],["Laboratoire CHR Bafoussam","Kouekong","673267397"],["Laboratoire de Baleng","Baleng",""],["Laboratoire SOS Ouest Sante","Houassa","233446447"],["Laboratoire ACODESS","Kankop","696903338"],["CRIMO - Radiologie Imagerie Ouest","Ndiangdam - IRM Scanner",""],["Cabinet Dentaire SMILE","Bafoussam","233444568"]];
+var DE=[["Nde Alain - Delegue Principal","Bafoussam Toutes zones","698285145"],["Delegue Zone Centre - Tamdja Marche A","Tamdja",""],["Delegue Zone Nord - Kamkop Kankop","Kamkop",""],["Delegue Zone Sud - Bamendzi Banengo","Bamendzi",""],["Delegue Zone Baleng Meleng","Baleng",""],["Delegue Zone Haoussa Feu Rouge","Haoussa",""],["Delegue Zone Kouekong Route Foumban","Kouekong",""],["Delegue Zone Dschang Mbouda","Hors Bafoussam",""]];
+function render(list,elId,btnClass){var h="";for(var i=0;i<list.length;i++){var nom=list[i][0],lieu=list[i][1],tel=list[i][2];h+='<div class="card"><h3>'+(i+1)+'. '+nom+'</h3><p>'+lieu+'</p>';if(tel){h+='<p>Tel : '+tel+'</p><a class="btn '+btnClass+'" href="tel:+237'+tel+'">Appeler '+tel+'</a>';}else{h+='<p>Tel : A completer</p><a class="btn '+btnClass+'" href="https://wa.me/237698285145?text=Bonjour%20Nde%20Alain%2C%20numero%20de%20'+encodeURIComponent(nom)+'">Demander numero via Nde Alain</a>';}h+='</div>';}document.getElementById(elId).innerHTML=h;}
+render(PH,'listPharmacies','o');render(HO,'listHopitaux','b');render(CE,'listCentres','t');render(LA,'listLabos','g');render(DE,'listDelegues','g');
+</script>
+</body></html>
