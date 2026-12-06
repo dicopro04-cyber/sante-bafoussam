@@ -3,118 +3,85 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Santé Bafoussam - Pharmacies, Hôpitaux, Labos</title>
+<title>Santé Bafoussam</title>
 <style>
-*{box-sizing:border-box} body{font-family:system-ui,Arial,sans-serif;margin:0;background:#f4f7f5;color:#111}
+*{box-sizing:border-box} body{font-family:system-ui,Arial,sans-serif;margin:0;background:#f4f7f5}
 header{background:#0b7a43;color:#fff;padding:22px 16px;text-align:center;position:sticky;top:0;z-index:10}
-header h1{margin:0;font-size:22px} header p{margin:6px 0 0;opacity:.9;font-size:13px}
-.warn{background:#fff3cd;color:#664d03;padding:10px 14px;font-size:13px;text-align:center}
-.search{padding:14px;background:#fff;position:sticky;top:88px;z-index:9;box-shadow:0 2px 10px rgba(0,0,0,.08)}
-.search input{width:100%;padding:13px 14px;border:2px solid #0b7a43;border-radius:10px;font-size:16px;outline:none}
-.tabs{display:flex;gap:8px;overflow:auto;padding:12px 12px 0;scrollbar-width:none}
-.tabs button{white-space:nowrap;border:1px solid #ddd;background:#fff;padding:9px 14px;border-radius:999px;cursor:pointer;font-weight:600}
-.tabs button.active{background:#0b7a43;color:#fff;border-color:#0b7a43}
+header h1{margin:0} header p{margin:6px 0 0;font-size:13px;opacity:.9}
+.top{background:#fff3cd;padding:10px;text-align:center;font-size:13px}
+.search{padding:14px;background:#fff;position:sticky;top:88px;z-index:9}
+.search input{width:100%;padding:13px;border:2px solid #0b7a43;border-radius:10px;font-size:16px}
+.tabs{display:flex;gap:8px;overflow:auto;padding:12px 12px 0}
+.tabs button{white-space:nowrap;border:1px solid #ddd;background:#fff;padding:9px 14px;border-radius:999px;font-weight:600;cursor:pointer}
+.tabs button.active{background:#0b7a43;color:#fff}
 main{padding:12px;max-width:900px;margin:0 auto;padding-bottom:40px}
 .card{background:#fff;border-radius:14px;padding:14px;margin:10px 0;display:flex;justify-content:space-between;gap:10px;box-shadow:0 1px 6px rgba(0,0,0,.06)}
-.card h3{margin:0;font-size:16px} .quartier{margin:5px 0 0;color:#555;font-size:14px}
-.num{font-weight:700;color:#0b7a43;font-size:14px;margin-top:4px;line-height:1.5} .old{color:#888;font-weight:400;font-size:12px}
+.card h3{margin:0;font-size:16px} .q{margin:5px 0 0;color:#555;font-size:14px} .num{font-weight:700;color:#0b7a43;margin-top:4px}
 .call{display:flex;flex-direction:column;gap:6px;flex-shrink:0}
 .call a{text-decoration:none;text-align:center;padding:9px 12px;border-radius:10px;font-size:13px;font-weight:700}
-.call .tel{background:#0b7a43;color:#fff} .call .wa{background:#e8f8ee;color:#0b7a43;border:1px solid #0b7a43}
-.cat{margin:18px 2px 6px;font-size:18px} .empty{text-align:center;color:#777;padding:30px}
-footer{text-align:center;color:#777;font-size:12px;padding:20px}
+.tel{background:#0b7a43;color:#fff} .wa{background:#e8f8ee;color:#0b7a43;border:1px solid #0b7a43}
+.cat{margin:18px 2px 6px;font-size:18px}
 </style>
 </head>
 <body>
-<header><h1>🏥 Santé Bafoussam</h1><p>Pharmacies • Hôpitaux • Cliniques • Centres • Labos — Nom + Quartier + Numéro</p></header>
-<div class="warn">⚠️ Certains numéros sont anciens et peuvent ne plus passer. Essayez le 2ème numéro si le 1er ne répond pas.</div>
-<div class="search"><input id="q" placeholder="Recherche : ex: Tyo-Ville, Marché B, Nectar, CHR, CLAB..." oninput="filtrer()"></div>
+<header><h1>🏥 Santé Bafoussam</h1><p>Pharmacies • Hôpitaux • Médecins • Délégués • Livraison • Labos</p></header>
+<div class="top">🛵 Livraison : <b>698 66 18 35</b> • 👔 Délégué : <b>Nde Alain - 698 28 51 45</b></div>
+<div class="search"><input id="q" placeholder="Recherche : Salvia, Nde Alain, livraison, CHR..." oninput="filtrer()"></div>
 <div class="tabs" id="tabs"></div>
 <main id="list"></main>
-<footer>Santé Bafoussam — Vérifiez avant déplacement. Urgence : appelez directement.</footer>
 <script>
 const data=[
- // PHARMACIES - AVEC TOUS NUMEROS MEME ANCIENS
- {cat:"Pharmacies",nom:"Nouvelle Pharmacie du Bénin",quartier:"Carrefour Auberge",tels:["233441557","699925912"]},
- {cat:"Pharmacies",nom:"Pharmacie Le Nectar",quartier:"Haoussa, Face Mosquée",tels:["243156256","233156256"]},
+ // PHARMACIES
  {cat:"Pharmacies",nom:"Pharmacie La Salvia",quartier:"Tyo-Ville, Entre Marché B et Entrée École Normale",tels:[]},
- {cat:"Pharmacies",nom:"Pharmacie du Secours",quartier:"COGENI, En face COGENI",tels:["233441327","699840638"]},
- {cat:"Pharmacies",nom:"Pharmacie des Montagnes",quartier:"Face UCCAO",tels:["233444456","691144984"]},
+ {cat:"Pharmacies",nom:"Nouvelle Pharmacie du Bénin",quartier:"Carrefour Auberge",tels:["233441557","699925912"]},
+ {cat:"Pharmacies",nom:"Pharmacie Le Nectar",quartier:"Haoussa, Face Mosquée",tels:["243156256"]},
+ {cat:"Pharmacies",nom:"Pharmacie du Secours",quartier:"COGENI",tels:["233441327","699840638"]},
+ {cat:"Pharmacies",nom:"Pharmacie des Montagnes",quartier:"Face UCCAO",tels:["233444456"]},
  {cat:"Pharmacies",nom:"Pharmacie Noubissi",quartier:"Bafoussam",tels:["677307252"]},
- {cat:"Pharmacies",nom:"Pharmacie Binam",quartier:"Route Foumban",tels:["233442555","233443231","699843839"]},
- {cat:"Pharmacies",nom:"Pharmacie de l'Espérance",quartier:"Route Mairie Rurale, Face Station MRS Tyo-Ville",tels:["233445200"]},
+ {cat:"Pharmacies",nom:"Pharmacie Binam",quartier:"Route Foumban",tels:["233442555"]},
+ {cat:"Pharmacies",nom:"Pharmacie de l'Espérance",quartier:"Route Mairie Rurale",tels:["233445200"]},
  {cat:"Pharmacies",nom:"Pharmacie Amiénoise",quartier:"Place des Fêtes",tels:["233445110"]},
  {cat:"Pharmacies",nom:"Pharmacie Ange Gabriel",quartier:"Feu Rouge",tels:["233441833"]},
- {cat:"Pharmacies",nom:"Pharmacie Madelon",quartier:"Bafoussam",tels:[]},
- {cat:"Pharmacies",nom:"Pharmacie du Marché B",quartier:"Marché B",tels:[]},
- {cat:"Pharmacies",nom:"Pharmacie du Marché II",quartier:"Bafoussam",tels:[]},
- {cat:"Pharmacies",nom:"Pharmacie La Grâce",quartier:"Haoussa, Après La Terrasse",tels:[]},
- {cat:"Pharmacies",nom:"Pharmacie L'Amitié",quartier:"Après UBA Bank",tels:[]},
- {cat:"Pharmacies",nom:"Pharmacie La Panacée",quartier:"Bafoussam",tels:[]},
- {cat:"Pharmacies",nom:"Pharmacie Les Merveilles",quartier:"Institut Catholique",tels:[]},
- {cat:"Pharmacies",nom:"Pharmacie de la Mifi",quartier:"Bafoussam",tels:[]},
- {cat:"Pharmacies",nom:"Pharmacie de la Vision",quartier:"Sens Interdit",tels:[]},
- {cat:"Pharmacies",nom:"Pharmacie Départementale",quartier:"Place des Fêtes",tels:[]},
- {cat:"Pharmacies",nom:"Pharmacie des Martyrs",quartier:"Carrefour Biao, Quartier Nylon Martyrs",tels:[]},
- {cat:"Pharmacies",nom:"Pharmacie Américaine",quartier:"Cami Toyota",tels:[]},
- {cat:"Pharmacies",nom:"Pharmacie Bérone Fotie",quartier:"Chefferie Bafoussam",tels:[]},
- {cat:"Pharmacies",nom:"Pharmacie du Centre",quartier:"Bafoussam, Même emplacement que BICEC Dschang",tels:[]},
- {cat:"Pharmacies",nom:"NINI Pharmacy",quartier:"Rond-Point BIAO, En face UCCAO",tels:[]},
- {cat:"Pharmacies",nom:"Pharmacie Sainte Monique",quartier:"Bafoussam",tels:[]},
- {cat:"Pharmacies",nom:"Pharmacie Christ Le Bon Pasteur",quartier:"Bafoussam",tels:[]},
 
  // HOPITAUX
- {cat:"Hôpitaux",nom:"Ancien Hôpital Régional de Bafoussam",quartier:"Tyo-Ville, En Haut du Marché B",tels:["233441211","233069461"]},
- {cat:"Hôpitaux",nom:"Nouveau CHR Bafoussam / Hôpital Régional",quartier:"Kouekong, Route Foumban",tels:["233432122","673267397","693831373","699843839"]},
+ {cat:"Hôpitaux",nom:"Ancien Hôpital Régional",quartier:"Tyo-Ville, En Haut du Marché B",tels:["233441211"]},
+ {cat:"Hôpitaux",nom:"Nouveau CHR Bafoussam",quartier:"Kouekong, Route Foumban",tels:["233432122","673267397","693831373"]},
  {cat:"Hôpitaux",nom:"Hôpital de District de la Mifi",quartier:"Famla, à 200m du Marché A",tels:[]},
- {cat:"Hôpitaux",nom:"Hôpital Baptiste de Bafoussam",quartier:"Nouvelle Route Évêché",tels:["677795176","677979370","699905318"]},
- {cat:"Hôpitaux",nom:"Hôpital Protestant de Bafoussam",quartier:"Bafoussam",tels:[]},
+ {cat:"Hôpitaux",nom:"Hôpital Baptiste",quartier:"Nouvelle Route Évêché",tels:["677795176"]},
  {cat:"Hôpitaux",nom:"Hôpital Protestant de Mbouo",quartier:"Mbouo, Entrée de la ville",tels:["233442906"]},
- {cat:"Hôpitaux",nom:"Hôpital ACHA",quartier:"Bafoussam",tels:[]},
- {cat:"Hôpitaux",nom:"Centre Hospitalier et Communautaire",quartier:"Bafoussam",tels:["699966167"]},
+
+ // MEDECINS
+ {cat:"Médecins",nom:"Cabinet Dentaire Smile",quartier:"Bafoussam - Dentiste",tels:["233444568","691635893"]},
+
+ // DELEGUES MEDICAUX - TON CONTACT
+ {cat:"Délégués Médicaux",nom:"Nde Alain - Délégué Médical ⭐",quartier:"Zone : Bafoussam",tels:["698285145"]},
+ {cat:"Délégués Médicaux",nom:"Délégué Zone Centre",quartier:"Marché A, Tamdja - À compléter",tels:[]},
+ {cat:"Délégués Médicaux",nom:"Délégué Zone Nord",quartier:"Kamkop, Kankop - À compléter",tels:[]},
+ {cat:"Délégués Médicaux",nom:"Délégué Zone Sud",quartier:"Bamendzi, Banengo - À compléter",tels:[]},
+
+ // LIVRAISON - TON NUMERO WHATSAPP
+ {cat:"Livraison",nom:"Livraison Médicaments - Santé Bafoussam 🛵",quartier:"Bafoussam - Centre-ville 500F / Kamkop 1000F / Baleng 1500F",tels:["698661835"]},
+ {cat:"Livraison",nom:"Livreur Centre-ville",quartier:"Tamdja, Marché A",tels:["698661835"]},
+ {cat:"Livraison",nom:"Livreur Nord",quartier:"Kamkop, Kankop",tels:["698661835"]},
+ {cat:"Livraison",nom:"Livreur Sud",quartier:"Bamendzi, Banengo",tels:["698661835"]},
 
  // CLINIQUES
- {cat:"Cliniques",nom:"SOS Ouest Santé",quartier:"Maetur Kopchou, En face 1er CAMOCO, Quartier Haoussa",tels:["233446447","233441505","697001752","697939087","683789348"]},
- {cat:"Cliniques",nom:"Clinique de l'Ouest",quartier:"Haoussa - MAETUR, Kamkop",tels:["699817266","699583248"]},
- {cat:"Cliniques",nom:"Polyclinique La Bienveillance",quartier:"Bamendzi, 200m CAMI Toyota",tels:["697638030","674601037","233442508"]},
- {cat:"Cliniques",nom:"Centre Médico-Chirurgical Spécialisé de Bafoussam",quartier:"Maetur Kopchou",tels:["233445958","661767798"]},
- {cat:"Cliniques",nom:"Clinique ACODESS",quartier:"Kamkop, 500m Carrefour Mairie Rurale",tels:["696903338","673401038","696298407","695558447"]},
- {cat:"Cliniques",nom:"Clinique Médicale Ange Clémence",quartier:"Kamkop 2",tels:["683433269"]},
- {cat:"Cliniques",nom:"Clinique Saint-Pierre",quartier:"Bafoussam",tels:[]},
- {cat:"Cliniques",nom:"Clinique Saint Michel",quartier:"Bafoussam",tels:[]},
- {cat:"Cliniques",nom:"Afya Memorial Clinic",quartier:"Carrefour TPO, Derrière l'Usine",tels:["697181890","233444444"]},
- {cat:"Cliniques",nom:"Centre Médico-Social Virginia Henderson",quartier:"Derrière Hôtel Sidi",tels:["698650210"]},
- {cat:"Cliniques",nom:"Centre Médical Arc-en-Ciel",quartier:"Centre-Ville, Face SONEL Djémoun",tels:["233441868"]},
+ {cat:"Cliniques",nom:"SOS Ouest Santé",quartier:"Maetur Kopchou, Haoussa",tels:["233446447"]},
+ {cat:"Cliniques",nom:"Clinique de l'Ouest",quartier:"Haoussa - MAETUR",tels:["699817266"]},
+ {cat:"Cliniques",nom:"Polyclinique La Bienveillance",quartier:"Bamendzi",tels:["697638030"]},
+ {cat:"Cliniques",nom:"Clinique ACODESS",quartier:"Kamkop",tels:["696903338"]},
 
- // CENTRES DE SANTE
- {cat:"Centres de Santé",nom:"Centre Médical Catholique Saint Dominique",quartier:"Djunang Meté",tels:["677388613","650670888","698601711"]},
- {cat:"Centres de Santé",nom:"Centre de Santé Saint Bernard",quartier:"Totchap",tels:[]},
- {cat:"Centres de Santé",nom:"Centre de Santé Deo Gracias",quartier:"Kouogouo Ville B2",tels:[]},
- {cat:"Centres de Santé",nom:"Clinique Sainte Vierge",quartier:"Kouogouo Ville A",tels:[]},
- {cat:"Centres de Santé",nom:"Centre Médical CAMNAFAW",quartier:"Bafoussam",tels:[]},
- {cat:"Centres de Santé",nom:"Centre Médical d'Arrondissement",quartier:"Bafoussam 3",tels:[]},
- {cat:"Centres de Santé",nom:"CMA Tyo Ville",quartier:"Tyo Ville",tels:[]},
- {cat:"Centres de Santé",nom:"CMA Lafé",quartier:"Lafé",tels:[]},
- {cat:"Centres de Santé",nom:"CMA Kongso",quartier:"Bamougoum",tels:[]},
- {cat:"Centres de Santé",nom:"Centre de Vaccination Internationale",quartier:"Bafoussam",tels:[]},
- {cat:"Centres de Santé",nom:"Cabinet Dentaire Smile",quartier:"Bafoussam, Immeuble Quifferou",tels:["233444568","691635893"]},
- {cat:"Centres de Santé",nom:"HOPE Herbal Clinic",quartier:"Entrée Morgue",tels:["673395400","691685337"]},
-
- // LABORATOIRES
+ // LABOS
  {cat:"Laboratoires",nom:"CLAB-LABO",quartier:"Bafoussam",tels:["233025728"]},
- {cat:"Laboratoires",nom:"Laboratoire Béthanie",quartier:"Carrefour Auberge / Meleng, Mini Ferme Meleng",tels:["670444169"]},
+ {cat:"Laboratoires",nom:"Laboratoire Béthanie",quartier:"Carrefour Auberge / Meleng",tels:["670444169"]},
+ {cat:"Laboratoires",nom:"PILEM Medical Diagnostic Laboratory",quartier:"Ndiangdam",tels:["670160488"]},
  {cat:"Laboratoires",nom:"Laboratoire de Baleng",quartier:"Baleng",tels:[]},
- {cat:"Laboratoires",nom:"PILEM Medical Diagnostic Laboratory",quartier:"Ndiangdam",tels:["670160488","695055533"]},
- {cat:"Laboratoires",nom:"Laboratoire CHR Bafoussam",quartier:"Kouekong, Route Foumban",tels:["673267397","693831373"]},
- {cat:"Laboratoires",nom:"Laboratoire SOS Ouest Santé",quartier:"Maetur Kopchou",tels:["233446447"]},
- {cat:"Laboratoires",nom:"Laboratoire ACODESS",quartier:"Kamkop",tels:["696903338"]},
- {cat:"Laboratoires",nom:"CRIMO",quartier:"Ndiangdam",tels:[]},
 ];
 let active="Tous";
 const cats=["Tous",...new Set(data.map(d=>d.cat))];
 const tabs=document.getElementById("tabs");
 cats.forEach(c=>{
-  const b=document.createElement("button"); b.textContent=c + (c!=="Tous" ? ` (${data.filter(d=>d.cat===c).length})` : "");
+  const b=document.createElement("button"); b.textContent=c+ (c!=="Tous" ? ` (${data.filter(d=>d.cat===c).length})` : "");
   if(c==="Tous") b.classList.add("active");
   b.onclick=()=>{active=c; document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("active")); b.classList.add("active"); filtrer();};
   tabs.appendChild(b);
@@ -122,15 +89,15 @@ cats.forEach(c=>{
 function filtrer(){
   const q=(document.getElementById("q").value||"").toLowerCase();
   const list=document.getElementById("list"); list.innerHTML="";
-  const filtered=data.filter(d=>(active==="Tous"||d.cat===active) && (d.nom+" "+d.quartier+" "+d.tels.join(" ")).toLowerCase().includes(q));
-  if(!filtered.length){ list.innerHTML='<div class="empty">Aucun résultat. Essaie un autre quartier ou nom.</div>'; return; }
-  let lastCat="";
-  filtered.forEach(d=>{
-    if(d.cat!==lastCat){ const h=document.createElement("div"); h.className="cat"; h.textContent="📍 "+d.cat; list.appendChild(h); lastCat=d.cat; }
+  const f=data.filter(d=>(active==="Tous"||d.cat===active) && (d.nom+" "+d.quartier+" "+d.tels.join(" ")).toLowerCase().includes(q));
+  if(!f.length){ list.innerHTML='<div style="text-align:center;padding:30px;color:#777">Aucun résultat.</div>'; return; }
+  let last="";
+  f.forEach(d=>{
+    if(d.cat!==last){ const h=document.createElement("div"); h.className="cat"; h.textContent="📍 "+d.cat; list.appendChild(h); last=d.cat; }
     const div=document.createElement("div"); div.className="card";
-    const nums = d.tels.length ? d.tels.map((t,i)=> (i===0? "📞 "+t : "<span class='old'>• Ancien / 2ème : "+t+"</span>")).join("<br>") : "📞 À confirmer - pas publié";
-    const first = d.tels[0]||"";
-    div.innerHTML=`<div><h3>${d.nom}</h3><div class="quartier">${d.quartier}</div><div class="num">${nums}</div></div>
+    const nums=d.tels.length ? d.tels.map(t=>"📞 "+t).join("<br>") : "📞 À confirmer";
+    const first=d.tels[0]||"";
+    div.innerHTML=`<div><h3>${d.nom}</h3><div class="q">${d.quartier}</div><div class="num">${nums}</div></div>
     <div class="call">${first ? `<a class="tel" href="tel:+237${first}">Appeler</a><a class="wa" href="https://wa.me/237${first}" target="_blank">WhatsApp</a>` : `<span style="font-size:12px;color:#999">Pas de numéro</span>`}</div>`;
     list.appendChild(div);
   });
