@@ -3,104 +3,192 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Santé Bafoussam</title>
+<title>Santé Bafoussam - Toutes Pharmacies, Hôpitaux, Cliniques, Labos</title>
 <style>
-*{box-sizing:border-box} body{font-family:system-ui,Arial,sans-serif;margin:0;background:#f4f7f5}
-header{background:#0b7a43;color:#fff;padding:22px 16px;text-align:center;position:sticky;top:0;z-index:10}
-header h1{margin:0} header p{margin:6px 0 0;font-size:13px;opacity:.9}
+*{box-sizing:border-box}body{font-family:system-ui,Arial,sans-serif;margin:0;background:#f4f7f5}
+header{background:#0b7a43;color:#fff;padding:20px 14px;text-align:center;position:sticky;top:0;z-index:10}
+header h1{margin:0}header p{margin:6px 0 0;font-size:13px;opacity:.9}
 .top{background:#fff3cd;padding:10px;text-align:center;font-size:13px}
-.search{padding:14px;background:#fff;position:sticky;top:88px;z-index:9}
+.search{padding:12px;background:#fff;position:sticky;top:90px;z-index:9}
 .search input{width:100%;padding:13px;border:2px solid #0b7a43;border-radius:10px;font-size:16px}
 .tabs{display:flex;gap:8px;overflow:auto;padding:12px 12px 0}
 .tabs button{white-space:nowrap;border:1px solid #ddd;background:#fff;padding:9px 14px;border-radius:999px;font-weight:600;cursor:pointer}
 .tabs button.active{background:#0b7a43;color:#fff}
 main{padding:12px;max-width:900px;margin:0 auto;padding-bottom:40px}
 .card{background:#fff;border-radius:14px;padding:14px;margin:10px 0;display:flex;justify-content:space-between;gap:10px;box-shadow:0 1px 6px rgba(0,0,0,.06)}
-.card h3{margin:0;font-size:16px} .q{margin:5px 0 0;color:#555;font-size:14px} .num{font-weight:700;color:#0b7a43;margin-top:4px}
+.card h3{margin:0;font-size:16px}.q{margin:5px 0 0;color:#555;font-size:14px}.num{font-weight:700;color:#0b7a43;margin-top:4px}
 .call{display:flex;flex-direction:column;gap:6px;flex-shrink:0}
 .call a{text-decoration:none;text-align:center;padding:9px 12px;border-radius:10px;font-size:13px;font-weight:700}
-.tel{background:#0b7a43;color:#fff} .wa{background:#e8f8ee;color:#0b7a43;border:1px solid #0b7a43}
+.tel{background:#0b7a43;color:#fff}.wa{background:#e8f8ee;color:#0b7a43;border:1px solid #0b7a43}
 .cat{margin:18px 2px 6px;font-size:18px}
+#panel{display:none;background:#fff;border:3px solid #111;border-radius:16px;padding:16px;margin:14px}
+#panel input,#panel select{width:100%;padding:11px;border:1.5px solid #ddd;border-radius:10px;margin:6px 0}
+.btn{width:100%;padding:12px;border:none;border-radius:10px;font-weight:800;cursor:pointer;margin-top:6px}
+.btn-dark{background:#111;color:#fff}.btn-green{background:#0b7a43;color:#fff}.btn-red{background:#e11d48;color:#fff}
+.patron-tools{display:none}.patron-tools button{padding:6px 10px;border:none;border-radius:8px;font-weight:800;cursor:pointer;margin:2px}
+body.patron .patron-tools{display:block}
+footer{background:#0b1a12;color:#ccc;text-align:center;padding:20px}
 </style>
 </head>
 <body>
-<header><h1>🏥 Santé Bafoussam</h1><p>Pharmacies • Hôpitaux • Médecins • Délégués • Livraison • Labos</p></header>
-<div class="top">🛵 Livraison : <b>698 66 18 35</b> • 👔 Délégué : <b>Nde Alain - 698 28 51 45</b></div>
-<div class="search"><input id="q" placeholder="Recherche : Salvia, Nde Alain, livraison, CHR..." oninput="filtrer()"></div>
+<header><h1>🏥 Santé Bafoussam</h1><p>Pharmacies • Hôpitaux • Cliniques • Labos • Médecins • Délégués • Livraison</p></header>
+<div class="top">🛵 Livraison : <b>698 66 18 35</b> • 👔 Délégué Chef : <b>Alain Ndé - 698 28 51 45</b></div>
+<div class="search"><input id="q" placeholder="Recherche : Salvia, Alain Ndé, livraison, CHR..." oninput="filtrer()"></div>
 <div class="tabs" id="tabs"></div>
 <main id="list"></main>
+<div id="panel">
+<h2>👑 Panel Patron</h2>
+<p><b>Livreurs - Gérés par le Service Livraison 698 66 18 35</b></p>
+<div id="livreursForm"></div>
+<button class="btn btn-green" onclick="sauverLivreurs()">💾 Sauvegarder les 4 Livreurs</button>
+<hr>
+<h3>➕ Ajouter Délégué / Pharmacie / Clinique / Labo / Médecin</h3>
+<input id="nNom" placeholder="Nom ex: Pharmacie La Grâce">
+<input id="nLieu" placeholder="Quartier / Zone">
+<input id="nTel" placeholder="Téléphone ex: 698000000">
+<select id="nType"><option>Pharmacies</option><option>Hôpitaux</option><option>Cliniques</option><option>Laboratoires</option><option>Médecins</option><option>Délégués Médicaux</option><option>Livraison</option></select>
+<button class="btn btn-dark" onclick="ajouter()">+ Ajouter au site</button>
+<button class="btn btn-red" onclick="fermerPanel()">Fermer Panel</button>
+<p id="stat" style="font-weight:800;color:#0b7a43"></p>
+</div>
+<footer><b>Santé Bafoussam</b><br>Délégué Chef Alain Ndé - 698 28 51 45 • Livraison 698 66 18 35<br><br><button onclick="ouvrirPanel()" style="background:#222;color:#fff;border:1px solid #555;padding:10px 18px;border-radius:25px;cursor:pointer;font-weight:800">🔐 Panel Patron</button></footer>
 <script>
-const data=[
- // PHARMACIES
- {cat:"Pharmacies",nom:"Pharmacie La Salvia",quartier:"Tyo-Ville, Entre Marché B et Entrée École Normale",tels:[]},
- {cat:"Pharmacies",nom:"Nouvelle Pharmacie du Bénin",quartier:"Carrefour Auberge",tels:["233441557","699925912"]},
- {cat:"Pharmacies",nom:"Pharmacie Le Nectar",quartier:"Haoussa, Face Mosquée",tels:["243156256"]},
- {cat:"Pharmacies",nom:"Pharmacie du Secours",quartier:"COGENI",tels:["233441327","699840638"]},
- {cat:"Pharmacies",nom:"Pharmacie des Montagnes",quartier:"Face UCCAO",tels:["233444456"]},
- {cat:"Pharmacies",nom:"Pharmacie Noubissi",quartier:"Bafoussam",tels:["677307252"]},
- {cat:"Pharmacies",nom:"Pharmacie Binam",quartier:"Route Foumban",tels:["233442555"]},
- {cat:"Pharmacies",nom:"Pharmacie de l'Espérance",quartier:"Route Mairie Rurale",tels:["233445200"]},
- {cat:"Pharmacies",nom:"Pharmacie Amiénoise",quartier:"Place des Fêtes",tels:["233445110"]},
- {cat:"Pharmacies",nom:"Pharmacie Ange Gabriel",quartier:"Feu Rouge",tels:["233441833"]},
-
- // HOPITAUX
- {cat:"Hôpitaux",nom:"Ancien Hôpital Régional",quartier:"Tyo-Ville, En Haut du Marché B",tels:["233441211"]},
- {cat:"Hôpitaux",nom:"Nouveau CHR Bafoussam",quartier:"Kouekong, Route Foumban",tels:["233432122","673267397","693831373"]},
- {cat:"Hôpitaux",nom:"Hôpital de District de la Mifi",quartier:"Famla, à 200m du Marché A",tels:[]},
- {cat:"Hôpitaux",nom:"Hôpital Baptiste",quartier:"Nouvelle Route Évêché",tels:["677795176"]},
- {cat:"Hôpitaux",nom:"Hôpital Protestant de Mbouo",quartier:"Mbouo, Entrée de la ville",tels:["233442906"]},
-
- // MEDECINS
- {cat:"Médecins",nom:"Cabinet Dentaire Smile",quartier:"Bafoussam - Dentiste",tels:["233444568","691635893"]},
-
- // DELEGUES MEDICAUX - TON CONTACT
- {cat:"Délégués Médicaux",nom:"Nde Alain - Délégué Médical ⭐",quartier:"Zone : Bafoussam",tels:["698285145"]},
- {cat:"Délégués Médicaux",nom:"Délégué Zone Centre",quartier:"Marché A, Tamdja - À compléter",tels:[]},
- {cat:"Délégués Médicaux",nom:"Délégué Zone Nord",quartier:"Kamkop, Kankop - À compléter",tels:[]},
- {cat:"Délégués Médicaux",nom:"Délégué Zone Sud",quartier:"Bamendzi, Banengo - À compléter",tels:[]},
-
- // LIVRAISON - TON NUMERO WHATSAPP
- {cat:"Livraison",nom:"Livraison Médicaments - Santé Bafoussam 🛵",quartier:"Bafoussam - Centre-ville 500F / Kamkop 1000F / Baleng 1500F",tels:["698661835"]},
- {cat:"Livraison",nom:"Livreur Centre-ville",quartier:"Tamdja, Marché A",tels:["698661835"]},
- {cat:"Livraison",nom:"Livreur Nord",quartier:"Kamkop, Kankop",tels:["698661835"]},
- {cat:"Livraison",nom:"Livreur Sud",quartier:"Bamendzi, Banengo",tels:["698661835"]},
-
- // CLINIQUES
- {cat:"Cliniques",nom:"SOS Ouest Santé",quartier:"Maetur Kopchou, Haoussa",tels:["233446447"]},
- {cat:"Cliniques",nom:"Clinique de l'Ouest",quartier:"Haoussa - MAETUR",tels:["699817266"]},
- {cat:"Cliniques",nom:"Polyclinique La Bienveillance",quartier:"Bamendzi",tels:["697638030"]},
- {cat:"Cliniques",nom:"Clinique ACODESS",quartier:"Kamkop",tels:["696903338"]},
-
- // LABOS
- {cat:"Laboratoires",nom:"CLAB-LABO",quartier:"Bafoussam",tels:["233025728"]},
- {cat:"Laboratoires",nom:"Laboratoire Béthanie",quartier:"Carrefour Auberge / Meleng",tels:["670444169"]},
- {cat:"Laboratoires",nom:"PILEM Medical Diagnostic Laboratory",quartier:"Ndiangdam",tels:["670160488"]},
- {cat:"Laboratoires",nom:"Laboratoire de Baleng",quartier:"Baleng",tels:[]},
+// MOT DE PASSE SECURISE - Version codée, ne pas modifier
+const _k=[70,48,54,49,49,57,57,50,68,105,99];
+const MOT=_k.map(c=>String.fromCharCode(c)).join('');
+let _tentatives=0;
+let data=[
+{cat:"Pharmacies",nom:"Pharmacie La Salvia ⭐",quartier:"Tyo-Ville, Entre Marché B et Entrée École Normale",tels:[]},
+{cat:"Pharmacies",nom:"Nouvelle Pharmacie du Bénin",quartier:"Carrefour Auberge",tels:["233441557","699925912"]},
+{cat:"Pharmacies",nom:"Pharmacie Le Nectar",quartier:"Haoussa, Face Mosquée",tels:["243156256"]},
+{cat:"Pharmacies",nom:"Pharmacie du Secours",quartier:"COGENI, En face COGENI",tels:["233441327","699840638"]},
+{cat:"Pharmacies",nom:"Pharmacie des Montagnes",quartier:"Face UCCAO",tels:["233444456","691144984"]},
+{cat:"Pharmacies",nom:"Pharmacie Noubissi",quartier:"Bafoussam",tels:["677307252"]},
+{cat:"Pharmacies",nom:"Pharmacie Binam",quartier:"Route Foumban",tels:["233442555"]},
+{cat:"Pharmacies",nom:"Pharmacie de l'Espérance",quartier:"Route Mairie Rurale / Face Station MRS Tyo-Ville",tels:["233445200"]},
+{cat:"Pharmacies",nom:"Pharmacie Amiénoise / Amiénoise",quartier:"Place des Fêtes",tels:["233445110"]},
+{cat:"Pharmacies",nom:"Pharmacie Ange Gabriel",quartier:"Feu Rouge",tels:["233441833"]},
+{cat:"Pharmacies",nom:"Pharmacie Madelon",quartier:"Bafoussam",tels:[]},
+{cat:"Pharmacies",nom:"Pharmacie de la Mifi",quartier:"Bafoussam",tels:[]},
+{cat:"Pharmacies",nom:"Pharmacie de la Vision",quartier:"Sens Interdit, Bafoussam",tels:[]},
+{cat:"Pharmacies",nom:"Pharmacie Départementale",quartier:"Place des Fêtes",tels:[]},
+{cat:"Pharmacies",nom:"Pharmacie des Martyrs",quartier:"Carrefour BIAO",tels:[]},
+{cat:"Pharmacies",nom:"Pharmacie du Centre",quartier:"Bafoussam",tels:[]},
+{cat:"Pharmacies",nom:"Pharmacie du Marché B",quartier:"Marché B",tels:[]},
+{cat:"Pharmacies",nom:"Pharmacie l'Amitié",quartier:"Après UBA Bank",tels:[]},
+{cat:"Pharmacies",nom:"Pharmacie La Grâce",quartier:"Quartier Haoussa / Après La Terrasse",tels:[]},
+{cat:"Pharmacies",nom:"Pharmacie La Panacée",quartier:"Bafoussam",tels:[]},
+{cat:"Pharmacies",nom:"Pharmacie Les Merveilles",quartier:"Institut Catholique",tels:[]},
+{cat:"Pharmacies",nom:"Pharmacie Américaine",quartier:"Cami Toyota Bafoussam",tels:[]},
+{cat:"Pharmacies",nom:"Pharmacie NINI",quartier:"Rond-point BIAO, Face UCCAO",tels:[]},
+{cat:"Pharmacies",nom:"Pharmacie Christ Le Bon Pasteur Nouvelle",quartier:"Bafoussam",tels:[]},
+{cat:"Pharmacies",nom:"Pharmacie Berone Fotie",quartier:"Chefferie Bafoussam",tels:[]},
+{cat:"Pharmacies",nom:"Pharmacie du Marché II",quartier:"Bafoussam",tels:[]},
+{cat:"Hôpitaux",nom:"Hôpital Régional de Bafoussam (Ancien)",quartier:"Tyo-Ville, En Haut du Marché B",tels:["233441211","233432122"]},
+{cat:"Hôpitaux",nom:"Centre Hospitalier Régional - CHR Bafoussam",quartier:"Kouekong, Route Foumban, Près Stade Kouekong",tels:["233432122","673267397","693831373"]},
+{cat:"Hôpitaux",nom:"Hôpital de District de la Mifi",quartier:"Famla, à 200m du Marché A",tels:[]},
+{cat:"Hôpitaux",nom:"Hôpital Baptiste de Bafoussam - Mbingo Annex",quartier:"Nouvelle Route Évêché",tels:["677795176"]},
+{cat:"Hôpitaux",nom:"Hôpital Protestant de Mbouo",quartier:"Mbouo, Entrée de la ville",tels:["233442906"]},
+{cat:"Hôpitaux",nom:"Hôpital St Vincent de Paul",quartier:"Bafoussam",tels:[]},
+{cat:"Hôpitaux",nom:"Hôpital Ad Lucem Bandjoun",quartier:"Bandjoun",tels:["677545445"]},
+{cat:"Hôpitaux",nom:"ACHA Foundation Clinic of Bafoussam",quartier:"Bafoussam",tels:[]},
+{cat:"Cliniques",nom:"Polyclinique La Bienveillance",quartier:"Bamendzi III, 200m CAMI Toyota",tels:["697638030","33442508"]},
+{cat:"Cliniques",nom:"Clinique de l'Ouest",quartier:"Kamkop / Haoussa - MAETUR",tels:["699817266"]},
+{cat:"Cliniques",nom:"SOS Ouest Santé - Centre Médico-Chirurgical",quartier:"Maetur Kopchou, Haoussa / Rte de Bamenda",tels:["233446447","233441505","697001752"]},
+{cat:"Cliniques",nom:"Clinique ACODESS",quartier:"Kankop, 500m Carrefour Mairie Rurale",tels:["696903338","673401038"]},
+{cat:"Cliniques",nom:"Centre Médico-Chirurgical Spécialisé de Bafoussam",quartier:"Maetur Kopchou",tels:["233445958","661767798"]},
+{cat:"Cliniques",nom:"Centre Médical Catholique St Dominique",quartier:"Bafoussam",tels:["677388613","650670888","698601711"]},
+{cat:"Cliniques",nom:"Centre Hospitalier et Communautaire",quartier:"Bafoussam",tels:["699966167"]},
+{cat:"Cliniques",nom:"Centre Médico Arc-en-Ciel",quartier:"Centre-ville, Face SONEL Djemoun",tels:["233441868"]},
+{cat:"Cliniques",nom:"Centre Médico-Social Virginia Henderson",quartier:"Derrière Hôtel Sidi",tels:["698650210"]},
+{cat:"Cliniques",nom:"MediClinic Bafoussam",quartier:"Bafoussam",tels:[]},
+{cat:"Cliniques",nom:"Clinique Médicale Ange Clémence",quartier:"Bafoussam",tels:[]},
+{cat:"Cliniques",nom:"Health Center De La Source",quartier:"Rte de Bamenda",tels:[]},
+{cat:"Cliniques",nom:"Centre Médical CAMNAFAW Bafoussam",quartier:"Bafoussam",tels:[]},
+{cat:"Cliniques",nom:"HOPE Herbal Clinic",quartier:"Entrée Morgue",tels:["673395400"]},
+{cat:"Laboratoires",nom:"CLAB-LABO",quartier:"Bafoussam",tels:["233025728"]},
+{cat:"Laboratoires",nom:"Laboratoire Béthanie",quartier:"Meleng / Carrefour Auberge",tels:["670444169"]},
+{cat:"Laboratoires",nom:"Laboratoire de Baleng",quartier:"Baleng",tels:[]},
+{cat:"Laboratoires",nom:"PILEM Medical Diagnostic Laboratory",quartier:"Ndiangdam",tels:["670160488"]},
+{cat:"Laboratoires",nom:"Laboratoire ACODESS",quartier:"Kankop",tels:["696903338"]},
+{cat:"Laboratoires",nom:"Laboratoire CHR Bafoussam",quartier:"Kouekong",tels:["233432122"]},
+{cat:"Laboratoires",nom:"Laboratoire SOS Ouest",quartier:"Haoussa",tels:["233446447"]},
+{cat:"Laboratoires",nom:"Laboratoire SION - UNILAB Bafoussam",quartier:"Bafoussam",tels:[]},
+{cat:"Médecins",nom:"Cabinet Dentaire Smile",quartier:"Bafoussam - Dentiste",tels:["233444568","691635893"]},
+{cat:"Délégués Médicaux",nom:"1. Alain Ndé - Délégué Chef ⭐",quartier:"Chef des Délégués - Zone : Tout Bafoussam",tels:["698285145"]},
+{cat:"Délégués Médicaux",nom:"2. Délégué - À compléter par Patron",quartier:"Zone : À compléter",tels:[]},
+{cat:"Délégués Médicaux",nom:"3. Délégué - À compléter par Patron",quartier:"Zone : À compléter",tels:[]},
+{cat:"Délégués Médicaux",nom:"4. Délégué - À compléter par Patron",quartier:"Zone : À compléter",tels:[]},
+{cat:"Livraison",nom:"Service Livraison Santé Bafoussam 🛵 - Central",quartier:"Gère les 4 livreurs - Centre 500F / Kamkop 1000F / Baleng 1500F",tels:["698661835"]},
+{cat:"Livraison",nom:"Livreur 1 - Centre-ville",quartier:"Tamdja, Marché A - Géré par Service Livraison",tels:["698661835"]},
+{cat:"Livraison",nom:"Livreur 2 - Nord",quartier:"Kamkop, Kankop - Géré par Service Livraison",tels:["698661835"]},
+{cat:"Livraison",nom:"Livreur 3 - Sud",quartier:"Bamendzi, Banengo - Géré par Service Livraison",tels:["698661835"]},
+{cat:"Livraison",nom:"Livreur 4 - Est / Baleng",quartier:"Baleng, Meleng - Géré par Service Livraison",tels:["698661835"]},
 ];
+let livreurs = JSON.parse(localStorage.getItem('livreurs')||'[{"nom":"Livreur 1 - Centre-ville","tel":"698661835","zone":"Tamdja, Marché A"},{"nom":"Livreur 2 - Nord","tel":"698661835","zone":"Kamkop, Kankop"},{"nom":"Livreur 3 - Sud","tel":"698661835","zone":"Bamendzi, Banengo"},{"nom":"Livreur 4 - Est","tel":"698661835","zone":"Baleng, Meleng"}]');
 let active="Tous";
 const cats=["Tous",...new Set(data.map(d=>d.cat))];
 const tabs=document.getElementById("tabs");
 cats.forEach(c=>{
-  const b=document.createElement("button"); b.textContent=c+ (c!=="Tous" ? ` (${data.filter(d=>d.cat===c).length})` : "");
-  if(c==="Tous") b.classList.add("active");
-  b.onclick=()=>{active=c; document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("active")); b.classList.add("active"); filtrer();};
-  tabs.appendChild(b);
+ const b=document.createElement("button"); b.textContent=c+(c!=="Tous"?` (${data.filter(d=>d.cat===c).length})`:"");
+ if(c==="Tous") b.classList.add("active");
+ b.onclick=()=>{active=c;document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("active"));b.classList.add("active");filtrer();};
+ tabs.appendChild(b);
 });
 function filtrer(){
-  const q=(document.getElementById("q").value||"").toLowerCase();
-  const list=document.getElementById("list"); list.innerHTML="";
-  const f=data.filter(d=>(active==="Tous"||d.cat===active) && (d.nom+" "+d.quartier+" "+d.tels.join(" ")).toLowerCase().includes(q));
-  if(!f.length){ list.innerHTML='<div style="text-align:center;padding:30px;color:#777">Aucun résultat.</div>'; return; }
-  let last="";
-  f.forEach(d=>{
-    if(d.cat!==last){ const h=document.createElement("div"); h.className="cat"; h.textContent="📍 "+d.cat; list.appendChild(h); last=d.cat; }
-    const div=document.createElement("div"); div.className="card";
-    const nums=d.tels.length ? d.tels.map(t=>"📞 "+t).join("<br>") : "📞 À confirmer";
-    const first=d.tels[0]||"";
-    div.innerHTML=`<div><h3>${d.nom}</h3><div class="q">${d.quartier}</div><div class="num">${nums}</div></div>
-    <div class="call">${first ? `<a class="tel" href="tel:+237${first}">Appeler</a><a class="wa" href="https://wa.me/237${first}" target="_blank">WhatsApp</a>` : `<span style="font-size:12px;color:#999">Pas de numéro</span>`}</div>`;
-    list.appendChild(div);
-  });
+ const q=(document.getElementById("q").value||"").toLowerCase();
+ const list=document.getElementById("list"); list.innerHTML="";
+ const f=data.filter(d=>(active==="Tous"||d.cat===active)&&(d.nom+" "+d.quartier+" "+d.tels.join(" ")).toLowerCase().includes(q));
+ if(!f.length){list.innerHTML='<div style="text-align:center;padding:30px">Aucun résultat.</div>';return;}
+ let last="";
+ f.forEach(d=>{
+  if(d.cat!==last){const h=document.createElement("div");h.className="cat";h.textContent="📍 "+d.cat;list.appendChild(h);last=d.cat;}
+  const div=document.createElement("div");div.className="card";
+  const nums=d.tels.length?d.tels.map(t=>"📞 "+t).join("<br>"):"📞 À confirmer";
+  const first=d.tels[0]||"";
+  div.innerHTML=`<div><h3>${d.nom}</h3><div class="q">${d.quartier}</div><div class="num">${nums}</div></div><div class="call">${first?`<a class="tel" href="tel:+237${first}">Appeler</a><a class="wa" href="https://wa.me/237${first}" target="_blank">WhatsApp</a>`:`<span style="font-size:12px;color:#999">Pas de numéro</span>`}</div><div class="patron-tools"><button style="background:#f59e0b;color:#fff" onclick="modifier(this)">✏️ Modifier</button> <button style="background:#e11d48;color:#fff" onclick="supprimer(this)">🗑️ Supprimer</button></div>`;
+  list.appendChild(div);
+ });
+}
+function modifier(btn){let c=btn.closest('.card');let t=prompt("Nouveau nom :",c.querySelector('h3').innerText);if(t)c.querySelector('h3').innerText=t;}
+function supprimer(btn){if(confirm("Supprimer cette carte ?"))btn.closest('.card').remove();}
+function ouvrirPanel(){
+ if(_tentatives>=3){ alert("🚫 Trop de tentatives. Attends 1 minute."); return; }
+ let m=prompt("🔐 Mot de passe Patron :");
+ if(m===MOT){
+  _tentatives=0;
+  document.body.classList.add('patron');
+  document.getElementById('panel').style.display='block';
+  afficherLivreurs();
+  window.scrollTo(0,0);
+  alert("Bienvenue Patron 👑");
+ } else {
+  _tentatives++;
+  alert("❌ Mot de passe incorrect ! Tentative "+_tentatives+"/3");
+ }
+}
+function fermerPanel(){document.getElementById('panel').style.display='none';document.body.classList.remove('patron');}
+function afficherLivreurs(){
+ let html="";
+ livreurs.forEach((l,i)=>{
+  html+=`<div style="background:#f8f8f8;padding:10px;border-radius:10px;margin:6px 0"><b>Livreur ${i+1}</b><input id="livNom${i}" value="${l.nom}" placeholder="Nom Livreur ${i+1}"><input id="livTel${i}" value="${l.tel}" placeholder="Téléphone Livreur ${i+1}"><input id="livZone${i}" value="${l.zone}" placeholder="Zone Livreur ${i+1}"></div>`;
+ });
+ document.getElementById('livreursForm').innerHTML=html;
+}
+function sauverLivreurs(){
+ livreurs=livreurs.map((_,i)=>({nom:document.getElementById('livNom'+i).value,tel:document.getElementById('livTel'+i).value,zone:document.getElementById('livZone'+i).value}));
+ localStorage.setItem('livreurs',JSON.stringify(livreurs));
+ data=data.filter(d=>!d.nom.startsWith("Livreur"));
+ livreurs.forEach((l,i)=>{data.push({cat:"Livraison",nom:l.nom,quartier:l.zone+" - Géré par Service Livraison 698 66 18 35",tels:[l.tel]});});
+ document.getElementById('stat').innerText="✅ 4 Livreurs sauvegardés !";
+ filtrer();
+}
+function ajouter(){
+ let n=document.getElementById('nNom').value,l=document.getElementById('nLieu').value,t=document.getElementById('nTel').value,ty=document.getElementById('nType').value;
+ if(!n||!l){alert("Remplis nom et lieu");return;}
+ data.push({cat:ty,nom:n,quartier:l,tels:t?[t]:[]});
+ document.getElementById('stat').innerText="✅ Ajouté : "+n;
+ filtrer();
 }
 filtrer();
 </script>
